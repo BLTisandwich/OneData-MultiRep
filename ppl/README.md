@@ -8,6 +8,7 @@ This repository provides three experiment tracks: **Action-only**, **QA-only**, 
 
 | Backbone | Execution track | Assisted execution success | QA-only IID macro accuracy |
 |---|---|---:|---:|
+| Llama-3.2-1B-Instruct | Joint-to-Action | 105/209 (50.2%) | 70.9% |
 | Qwen3.5-2B | Joint-to-Action | 130/209 (62.2%) | 67.7% |
 | Llama-3.2-3B-Instruct | Action-only | 112/209 (53.6%) | 71.2% |
 | Qwen3.5-4B | Joint-to-Action | 132/209 (63.2%) | 66.6% |
@@ -15,7 +16,7 @@ This repository provides three experiment tracks: **Action-only**, **QA-only**, 
 
 The Qwen2.5-0.5B row is a teammate run of the default fresh-start recipe on one A100 with regenerated dataset artifacts and larger micro batches; see [Results](docs/RESULTS.md#qwen25-05b-teammate-run) and [its JSON](results/qwen25_05b_teammate.json).
 
-Execution and QA columns use **separate checkpoints**. These are selected completed configurations with different training histories, not a matched-budget ranking. All held-out split results for these configurations are retained in [Results](docs/RESULTS.md) and [aggregate JSON](results/selected_results.json). Qwen3.5-4B Joint-to-Action is complete: 132/209 execution successes. Its same-checkpoint QA retention is reported separately in Results; the QA-only column above uses a different checkpoint.
+Execution and QA columns use **separate checkpoints**. These are selected completed configurations with different training histories, not a matched-budget ranking. All held-out split results are documented in [Results](docs/RESULTS.md). The machine-readable results are in [aggregate JSON](results/selected_results.json) and the separate teammate JSON above. The completed Llama1B and Qwen4B tracks include Action-only comparisons and same-checkpoint Joint-to-Action QA retention in Results; the QA-only column above uses different checkpoints.
 
 Execution means actual model-driven, assisted simulation with task-goal and release checks. It does not measure physical manipulation. Penetration is recorded as a diagnostic and does not itself cause failure.
 
@@ -48,6 +49,20 @@ python -m omnibench --config configs/teammate_qwen25_05b.yaml run --devices 1 --
 For Llama-3.2-1B, use `configs/teammate_llama32_1b.yaml`. Obtain access to the model on Hugging Face and authenticate locally before fetching gated weights. Credentials are never included in configs.
 
 `--devices` is the number of visible accelerators used by each stage. The tracks run sequentially and each stage uses all requested devices. Global batch sizes remain fixed as the device count changes. See [Teammate quickstart](docs/TEAMMATE_QUICKSTART.md) for a small-memory setup and [Training](docs/TRAINING.md) for checkpoint selection and continuation.
+
+## Completed Llama1B run
+
+Llama-3.2-1B-Instruct is now part of the completed results. Its Action-only execution success is 92/209 (44.0%); Joint-to-Action reaches 105/209 (50.2%). The full three-track aggregates and training provenance are in `results/llama32_1b_completed.json`.
+
+The 16-device recipe uses `configs/llama32_1b_complete.yaml`, with the official model revision pinned. Fetch authorized gated weights and configure shared data locations first:
+
+```bash
+python -m omnibench --config configs/llama32_1b_complete.yaml fetch --encoders
+python -m omnibench --config configs/llama32_1b_complete.yaml dataset check
+bash scripts/run_llama1b.sh
+```
+
+The shell entry launches all three public tracks on 16 visible devices. `OMNIBENCH_DEVICES` may override the count while preserving global batches. Raw data, base-model weights and encoders remain external. See [Llama1B completed run](docs/LLAMA1B.md) for exact selected steps and results.
 
 ## Documentation
 

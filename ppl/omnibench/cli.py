@@ -10,11 +10,11 @@ def fetch(model,encoders=False):
     from huggingface_hub import HfApi,snapshot_download
     from .settings import CONFIG,model_spec,model_path,path
     _,spec=model_spec(model)
-    repositories=[(spec['hf_id'],model_path(model))]
-    if encoders:repositories.append(('openai/whisper-tiny',path('speech')))
+    repositories=[(spec['hf_id'],model_path(model),spec.get('revision'))]
+    if encoders:repositories.append(('openai/whisper-tiny',path('speech'),None))
     receipts=[]
-    for repository,destination in repositories:
-        revision=HfApi().model_info(repository).sha
+    for repository,destination,requested_revision in repositories:
+        revision=HfApi().model_info(repository,revision=requested_revision).sha
         snapshot_download(repository,revision=revision,local_dir=destination)
         receipts.append({'repository':repository,'revision':revision})
     if encoders:

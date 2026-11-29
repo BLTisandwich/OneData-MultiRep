@@ -13,7 +13,7 @@ def main():
     args=parser.parse_args();check()
     manifest=ROOT/'RELEASE_FILES.json'
     included=[p for p in files() if p!=manifest]
-    manifest.write_text(json.dumps({'version':'0.1.1','files':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in included}},indent=2)+'\n')
+    manifest.write_text(json.dumps({'version':'0.2.0','files':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in included}},indent=2)+'\n')
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with zipfile.ZipFile(args.output,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as archive:
         for filename in included+[manifest]:archive.write(filename,Path(ROOT.name)/filename.relative_to(ROOT))

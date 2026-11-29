@@ -1,6 +1,6 @@
 # Adding a backbone
 
-For Qwen2.5-0.5B and Llama-3.2-1B, the supplied YAML entries already select the correct Hugging Face architecture. Choose the corresponding teammate config; no Python edit should be needed.
+For Qwen2.5-0.5B and Llama-3.2-1B, the supplied YAML entries already select the correct Hugging Face architecture. The completed Llama1B 16-device recipe is configs/llama32_1b_complete.yaml; its official revision is pinned. Choose the corresponding teammate config; no Python edit should be needed.
 
 For another compatible backbone, add a model registry entry:
 

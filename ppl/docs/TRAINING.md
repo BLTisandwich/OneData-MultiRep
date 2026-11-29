@@ -62,6 +62,10 @@ python -m omnibench --config configs/qwen35_4b_complete.yaml run --devices 16 --
 
 This configuration captures the completed recipe and stage-specific batch change. It does not promise bit-identical weights across different runtimes. Joint-to-Action finished after 1,300 joint updates and 4,800 action updates, selecting joint update 800 and action update 4,500 on validation. Full results are in RESULTS.md.
 
+## Completed Llama-3.2-1B recipe
+
+`configs/llama32_1b_complete.yaml` uses the same 16-device phase-specific batches as the completed Qwen4B setup and pins the official Llama1B model revision. `bash scripts/run_llama1b.sh` starts Action-only, QA-only and Joint-to-Action through the portable runner. Completed steps, selected steps, results and provenance are in `docs/LLAMA1B.md` and `results/llama32_1b_completed.json`. The existing teammate Llama1B config remains an editable default; use the completed-run config when referencing these measured results.
+
 ## Saved artifacts and restart
 
 Runtime artifacts go under `paths.outputs`:

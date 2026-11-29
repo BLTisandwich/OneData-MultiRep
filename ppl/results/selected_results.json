@@ -4955,6 +4955,2858 @@
         "stop_reason": "Validation patience",
         "execution_test_note": "Post-hoc Joint-to-Action continuation; selected only by validation EE MAE, evaluated on original209 scenarios previously used for v1 diagnosis. Not a new unseen test set."
       }
+    },
+    {
+      "model": "Llama-3.2-1B-Instruct",
+      "execution_track": "action",
+      "execution_phase_step": 5800,
+      "execution_checkpoint_sha256": "5a16a6ad544dba0d5401cde634bbdd7cbc776158ac9fbe972572cddc908bcf6b",
+      "execution": {
+        "all": {
+          "episodes": 209,
+          "successes": 92,
+          "success_rate": 0.44019138755980863,
+          "episode_bootstrap_ci95": [
+            0.37320574162679426,
+            0.507177033492823
+          ],
+          "geometry_flags_diagnostic_only": 5
+        },
+        "test_iid": {
+          "episodes": 69,
+          "successes": 60,
+          "success_rate": 0.8695652173913043,
+          "episode_bootstrap_ci95": [
+            0.782608695652174,
+            0.9420289855072463
+          ],
+          "geometry_flags_diagnostic_only": 1
+        },
+        "T1": {
+          "episodes": 29,
+          "successes": 9,
+          "success_rate": 0.3103448275862069,
+          "episode_bootstrap_ci95": [
+            0.13793103448275862,
+            0.4827586206896552
+          ],
+          "geometry_flags_diagnostic_only": 0
+        },
+        "test_compositional": {
+          "episodes": 70,
+          "successes": 30,
+          "success_rate": 0.42857142857142855,
+          "episode_bootstrap_ci95": [
+            0.31392857142857145,
+            0.5428571428571428
+          ],
+          "geometry_flags_diagnostic_only": 4
+        },
+        "test_visual_ood": {
+          "episodes": 70,
+          "successes": 2,
+          "success_rate": 0.02857142857142857,
+          "episode_bootstrap_ci95": [
+            0.0,
+            0.07142857142857142
+          ],
+          "geometry_flags_diagnostic_only": 0
+        },
+        "T2": {
+          "episodes": 30,
+          "successes": 19,
+          "success_rate": 0.6333333333333333,
+          "episode_bootstrap_ci95": [
+            0.4666666666666667,
+            0.8
+          ],
+          "geometry_flags_diagnostic_only": 0
+        },
+        "T3": {
+          "episodes": 30,
+          "successes": 10,
+          "success_rate": 0.3333333333333333,
+          "episode_bootstrap_ci95": [
+            0.16666666666666666,
+            0.5
+          ],
+          "geometry_flags_diagnostic_only": 0
+        },
+        "T4": {
+          "episodes": 30,
+          "successes": 10,
+          "success_rate": 0.3333333333333333,
+          "episode_bootstrap_ci95": [
+            0.16666666666666666,
+            0.5
+          ],
+          "geometry_flags_diagnostic_only": 0
+        },
+        "T5": {
+          "episodes": 30,
+          "successes": 20,
+          "success_rate": 0.6666666666666666,
+          "episode_bootstrap_ci95": [
+            0.5,
+            0.8333333333333334
+          ],
+          "geometry_flags_diagnostic_only": 0
+        },
+        "T6": {
+          "episodes": 30,
+          "successes": 22,
+          "success_rate": 0.7333333333333333,
+          "episode_bootstrap_ci95": [
+            0.5666666666666667,
+            0.8666666666666667
+          ],
+          "geometry_flags_diagnostic_only": 0
+        },
+        "T8": {
+          "episodes": 30,
+          "successes": 2,
+          "success_rate": 0.06666666666666667,
+          "episode_bootstrap_ci95": [
+            0.0,
+            0.16666666666666666
+          ],
+          "geometry_flags_diagnostic_only": 5
+        }
+      },
+      "ee": {
+        "all": {
+          "frames": 18430,
+          "episodes": 194,
+          "absolute_target_mae_cm": 0.12484374427618393,
+          "delta_mae_cm": 0.12484374427618393,
+          "delta_mae_episode_bootstrap_ci95_cm": [
+            0.11059084982763107,
+            0.13846040593122513
+          ],
+          "next_observed_mae_cm": 0.12483089648672782,
+          "gripper_accuracy": 0.9819858925664677,
+          "gripper_open_f1": 0.9870373262533187,
+          "gripper_positive_definition": "finger opening > 0.02 m (open)"
+        },
+        "test_compositional": {
+          "frames": 6365,
+          "episodes": 67,
+          "absolute_target_mae_cm": 0.13843642208538293,
+          "delta_mae_cm": 0.13843642208538293,
+          "delta_mae_episode_bootstrap_ci95_cm": [
+            0.1111328711935321,
+            0.16866939987226878
+          ],
+          "next_observed_mae_cm": 0.13843471112643504,
+          "gripper_accuracy": 0.9640219952867243,
+          "gripper_open_f1": 0.9734061084659157,
+          "gripper_positive_definition": "finger opening > 0.02 m (open)"
+        },
+        "T1": {
+          "frames": 2280,
+          "episodes": 24,
+          "absolute_target_mae_cm": 0.1925545959670113,
+          "delta_mae_cm": 0.1925545959670113,
+          "delta_mae_episode_bootstrap_ci95_cm": [
+            0.15058033202985696,
+            0.22922194393417028
+          ],
+          "next_observed_mae_cm": 0.19251803292396577,
+          "gripper_accuracy": 0.9539473684210527,
+          "gripper_open_f1": 0.946236559139785,
+          "gripper_positive_definition": "finger opening > 0.02 m (open)"
+        },
+        "T2": {
+          "frames": 2660,
+          "episodes": 28,
+          "absolute_target_mae_cm": 0.08427707882408977,
+          "delta_mae_cm": 0.08427707882408977,
+          "delta_mae_episode_bootstrap_ci95_cm": [
+            0.05810301823386375,
+            0.11249862793531476
+          ],
+          "next_observed_mae_cm": 0.08424686514159763,
+          "gripper_accuracy": 1.0,
+          "gripper_open_f1": 1.0,
+          "gripper_positive_definition": "finger opening > 0.02 m (open)"
+        },
+        "T3": {
+          "frames": 2565,
+          "episodes": 27,
+          "absolute_target_mae_cm": 0.18052332856752284,
+          "delta_mae_cm": 0.18052332856752284,
+          "delta_mae_episode_bootstrap_ci95_cm": [
+            0.14144102307637432,
+            0.21446903477330984
+          ],
+          "next_observed_mae_cm": 0.18049011799791867,
+          "gripper_accuracy": 0.9664717348927875,
+          "gripper_open_f1": 0.9617097061442564,
+          "gripper_positive_definition": "finger opening > 0.02 m (open)"
+        },
+        "T4": {
+          "frames": 2755,
+          "episodes": 29,
+          "absolute_target_mae_cm": 0.1891832205538761,
+          "delta_mae_cm": 0.1891832205538761,
+          "delta_mae_episode_bootstrap_ci95_cm": [
+            0.1469180592553358,
+            0.22609382038416692
+          ],
+          "next_observed_mae_cm": 0.1891714725858902,
+          "gripper_accuracy": 0.961524500907441,
+          "gripper_open_f1": 0.9572235673930589,
+          "gripper_positive_definition": "finger opening > 0.02 m (open)"
+        },
+        "T5": {
+          "frames": 2850,
+          "episodes": 30,
+          "absolute_target_mae_cm": 0.0722604462144929,
+          "delta_mae_cm": 0.0722604462144929,
+          "delta_mae_episode_bootstrap_ci95_cm": [
+            0.048902810633650234,
+            0.09611028224798002
+          ],
+          "next_observed_mae_cm": 0.07226198800753704,
+          "gripper_accuracy": 1.0,
+          "gripper_open_f1": 1.0,
+          "gripper_positive_definition": "finger opening > 0.02 m (open)"
+        },
+        "T6": {
+          "frames": 2850,
+          "episodes": 30,
+          "absolute_target_mae_cm": 0.06710410857646676,
+          "delta_mae_cm": 0.06710410857646676,
+          "delta_mae_episode_bootstrap_ci95_cm": [
+            0.04642242303207361,
+            0.08874716400450275
+          ],
+          "next_observed_mae_cm": 0.06710730632607777,
+          "gripper_accuracy": 1.0,
+          "gripper_open_f1": 1.0,
+          "gripper_positive_definition": "finger opening > 0.02 m (open)"
+        },
+        "T8": {
+          "frames": 2470,
+          "episodes": 26,
+          "absolute_target_mae_cm": 0.10373992185317626,
+          "delta_mae_cm": 0.10373992185317626,
+          "delta_mae_episode_bootstrap_ci95_cm": [
+            0.06550518238419047,
+            0.1431611092551894
+          ],
+          "next_observed_mae_cm": 0.10375246859008544,
+          "gripper_accuracy": 0.9858299595141701,
+          "gripper_open_f1": 0.9841986455981941,
+          "gripper_positive_definition": "finger opening > 0.02 m (open)"
+        },
+        "test_iid": {
+          "frames": 5795,
+          "episodes": 61,
+          "absolute_target_mae_cm": 0.029080040823620836,
+          "delta_mae_cm": 0.029080040823620836,
+          "delta_mae_episode_bootstrap_ci95_cm": [
+            0.02782197072053707,
+            0.03032935975609641
+          ],
+          "next_observed_mae_cm": 0.02910522213265962,
+          "gripper_accuracy": 0.9998274374460742,
+          "gripper_open_f1": 0.9998780339065739,
+          "gripper_positive_definition": "finger opening > 0.02 m (open)"
+        },
+        "test_visual_ood": {
+          "frames": 6270,
+          "episodes": 66,
+          "absolute_target_mae_cm": 0.19955399423663875,
+          "delta_mae_cm": 0.19955399423663875,
+          "delta_mae_episode_bootstrap_ci95_cm": [
+            0.19100561358192056,
+            0.20837396956303086
+          ],
+          "next_observed_mae_cm": 0.19949469277063353,
+          "gripper_accuracy": 0.9837320574162679,
+          "gripper_open_f1": 0.9884117246080436,
+          "gripper_positive_definition": "finger opening > 0.02 m (open)"
+        }
+      },
+      "qa_track": "qa",
+      "qa_phase_step": 1100,
+      "qa": {
+        "test_compositional/full_matched/all": {
+          "questions": 420,
+          "episodes": 67,
+          "micro_accuracy": 0.5928571428571429,
+          "encoder_macro_accuracy": 0.5628090955286084,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.47405282839051505,
+            0.6234894945296959
+          ],
+          "per_encoder_accuracy": {
+            "vision": 1.0,
+            "speech": 1.0,
+            "points": 0.29850746268656714,
+            "proprio": 0.6417910447761194,
+            "tactile": 0.625,
+            "flow": 0.6,
+            "mesh": 0.3283582089552239,
+            "force": 0.4444444444444444,
+            "impact": 0.4,
+            "depth": 0.3103448275862069,
+            "timeseries": 0.10526315789473684,
+            "cross_modal": 1.0
+          },
+          "per_encoder_count": {
+            "vision": 67,
+            "speech": 67,
+            "points": 67,
+            "proprio": 67,
+            "tactile": 8,
+            "flow": 5,
+            "mesh": 67,
+            "force": 18,
+            "impact": 5,
+            "depth": 29,
+            "timeseries": 19,
+            "cross_modal": 1
+          },
+          "agrees_original_answer_fraction": 0.5928571428571429
+        },
+        "test_compositional/full_matched/T1": {
+          "questions": 51,
+          "episodes": 10,
+          "micro_accuracy": 0.6274509803921569,
+          "encoder_macro_accuracy": 0.5333333333333333,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.48333333333333334,
+            0.6666666666666666
+          ],
+          "per_encoder_accuracy": {
+            "vision": 1.0,
+            "speech": 1.0,
+            "points": 0.3,
+            "mesh": 0.2,
+            "proprio": 0.7,
+            "timeseries": 0.0
+          },
+          "per_encoder_count": {
+            "vision": 10,
+            "speech": 10,
+            "points": 10,
+            "mesh": 10,
+            "proprio": 10,
+            "timeseries": 1
+          },
+          "agrees_original_answer_fraction": 0.6274509803921569
+        },
+        "test_compositional/full_matched/T2": {
+          "questions": 75,
+          "episodes": 9,
+          "micro_accuracy": 0.6,
+          "encoder_macro_accuracy": 0.611111111111111,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.5191203703703704,
+            0.6759259259259259
+          ],
+          "per_encoder_accuracy": {
+            "proprio": 0.7777777777777778,
+            "tactile": 1.0,
+            "points": 0.3333333333333333,
+            "impact": 0.3333333333333333,
+            "vision": 1.0,
+            "mesh": 0.5555555555555556,
+            "force": 0.3333333333333333,
+            "depth": 0.3333333333333333,
+            "speech": 1.0,
+            "flow": 0.5,
+            "cross_modal": 1.0,
+            "timeseries": 0.16666666666666666
+          },
+          "per_encoder_count": {
+            "proprio": 9,
+            "tactile": 3,
+            "points": 9,
+            "impact": 3,
+            "vision": 9,
+            "mesh": 9,
+            "force": 6,
+            "depth": 9,
+            "speech": 9,
+            "flow": 2,
+            "cross_modal": 1,
+            "timeseries": 6
+          },
+          "agrees_original_answer_fraction": 0.6
+        },
+        "test_compositional/full_matched/T3": {
+          "questions": 67,
+          "episodes": 10,
+          "micro_accuracy": 0.5373134328358209,
+          "encoder_macro_accuracy": 0.44999999999999996,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.375,
+            0.5860714285714282
+          ],
+          "per_encoder_accuracy": {
+            "flow": 0.0,
+            "points": 0.5,
+            "vision": 1.0,
+            "mesh": 0.2,
+            "proprio": 0.5,
+            "speech": 1.0,
+            "depth": 0.4,
+            "timeseries": 0.0
+          },
+          "per_encoder_count": {
+            "flow": 1,
+            "points": 10,
+            "vision": 10,
+            "mesh": 10,
+            "proprio": 10,
+            "speech": 10,
+            "depth": 10,
+            "timeseries": 6
+          },
+          "agrees_original_answer_fraction": 0.5373134328358209
+        },
+        "test_compositional/full_matched/T4": {
+          "questions": 63,
+          "episodes": 10,
+          "micro_accuracy": 0.47619047619047616,
+          "encoder_macro_accuracy": 0.42857142857142855,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.35714285714285715,
+            0.5166666666666667
+          ],
+          "per_encoder_accuracy": {
+            "speech": 1.0,
+            "proprio": 0.4,
+            "vision": 1.0,
+            "points": 0.3,
+            "depth": 0.2,
+            "mesh": 0.1,
+            "timeseries": 0.0
+          },
+          "per_encoder_count": {
+            "speech": 10,
+            "proprio": 10,
+            "vision": 10,
+            "points": 10,
+            "depth": 10,
+            "mesh": 10,
+            "timeseries": 3
+          },
+          "agrees_original_answer_fraction": 0.47619047619047616
+        },
+        "test_compositional/full_matched/T5": {
+          "questions": 56,
+          "episodes": 10,
+          "micro_accuracy": 0.6964285714285714,
+          "encoder_macro_accuracy": 0.75,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.6714285714285714,
+            0.7875000000000001
+          ],
+          "per_encoder_accuracy": {
+            "vision": 1.0,
+            "force": 0.5,
+            "proprio": 0.7,
+            "tactile": 1.0,
+            "speech": 1.0,
+            "mesh": 0.5,
+            "flow": 1.0,
+            "points": 0.3
+          },
+          "per_encoder_count": {
+            "vision": 10,
+            "force": 4,
+            "proprio": 10,
+            "tactile": 1,
+            "speech": 10,
+            "mesh": 10,
+            "flow": 1,
+            "points": 10
+          },
+          "agrees_original_answer_fraction": 0.6964285714285714
+        },
+        "test_compositional/full_matched/T6": {
+          "questions": 65,
+          "episodes": 10,
+          "micro_accuracy": 0.6,
+          "encoder_macro_accuracy": 0.6055555555555556,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.4375,
+            0.7142857142857143
+          ],
+          "per_encoder_accuracy": {
+            "mesh": 0.5,
+            "speech": 1.0,
+            "points": 0.1,
+            "tactile": 0.25,
+            "proprio": 0.6,
+            "impact": 0.5,
+            "vision": 1.0,
+            "force": 0.5,
+            "flow": 1.0
+          },
+          "per_encoder_count": {
+            "mesh": 10,
+            "speech": 10,
+            "points": 10,
+            "tactile": 4,
+            "proprio": 10,
+            "impact": 2,
+            "vision": 10,
+            "force": 8,
+            "flow": 1
+          },
+          "agrees_original_answer_fraction": 0.6
+        },
+        "test_compositional/full_matched/T8": {
+          "questions": 43,
+          "episodes": 8,
+          "micro_accuracy": 0.6511627906976745,
+          "encoder_macro_accuracy": 0.6180555555555556,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.5208333333333334,
+            0.75
+          ],
+          "per_encoder_accuracy": {
+            "speech": 1.0,
+            "points": 0.25,
+            "mesh": 0.25,
+            "vision": 1.0,
+            "timeseries": 0.3333333333333333,
+            "proprio": 0.875
+          },
+          "per_encoder_count": {
+            "speech": 8,
+            "points": 8,
+            "mesh": 8,
+            "vision": 8,
+            "timeseries": 3,
+            "proprio": 8
+          },
+          "agrees_original_answer_fraction": 0.6511627906976745
+        },
+        "test_iid/full_matched/all": {
+          "questions": 418,
+          "episodes": 61,
+          "micro_accuracy": 0.6866028708133971,
+          "encoder_macro_accuracy": 0.7092863832165905,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.6544214564185434,
+            0.7490538636693054
+          ],
+          "per_encoder_accuracy": {
+            "vision": 1.0,
+            "speech": 1.0,
+            "points": 0.36065573770491804,
+            "proprio": 0.819672131147541,
+            "force": 0.6857142857142857,
+            "mesh": 0.4426229508196721,
+            "impact": 1.0,
+            "depth": 0.34615384615384615,
+            "timeseries": 0.29411764705882354,
+            "flow": 1.0,
+            "tactile": 0.5625,
+            "cross_modal": 1.0
+          },
+          "per_encoder_count": {
+            "vision": 61,
+            "speech": 61,
+            "points": 61,
+            "proprio": 61,
+            "force": 35,
+            "mesh": 61,
+            "impact": 13,
+            "depth": 26,
+            "timeseries": 17,
+            "flow": 4,
+            "tactile": 16,
+            "cross_modal": 2
+          },
+          "agrees_original_answer_fraction": 0.6866028708133971
+        },
+        "test_iid/full_matched/T1": {
+          "questions": 30,
+          "episodes": 6,
+          "micro_accuracy": 0.7333333333333333,
+          "encoder_macro_accuracy": 0.7333333333333334,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.6333333333333333,
+            0.8666666666666666
+          ],
+          "per_encoder_accuracy": {
+            "vision": 1.0,
+            "speech": 1.0,
+            "points": 0.3333333333333333,
+            "mesh": 0.3333333333333333,
+            "proprio": 1.0
+          },
+          "per_encoder_count": {
+            "vision": 6,
+            "speech": 6,
+            "points": 6,
+            "mesh": 6,
+            "proprio": 6
+          },
+          "agrees_original_answer_fraction": 0.7333333333333333
+        },
+        "test_iid/full_matched/T2": {
+          "questions": 83,
+          "episodes": 9,
+          "micro_accuracy": 0.6506024096385542,
+          "encoder_macro_accuracy": 0.7046296296296296,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.5733333333333334,
+            0.7792063492063492
+          ],
+          "per_encoder_accuracy": {
+            "speech": 1.0,
+            "points": 0.2222222222222222,
+            "proprio": 0.8888888888888888,
+            "force": 0.3333333333333333,
+            "mesh": 0.5555555555555556,
+            "impact": 1.0,
+            "vision": 1.0,
+            "depth": 0.2222222222222222,
+            "tactile": 0.8333333333333334,
+            "flow": 1.0,
+            "timeseries": 0.4,
+            "cross_modal": 1.0
+          },
+          "per_encoder_count": {
+            "speech": 9,
+            "points": 9,
+            "proprio": 9,
+            "force": 9,
+            "mesh": 9,
+            "impact": 6,
+            "vision": 9,
+            "depth": 9,
+            "tactile": 6,
+            "flow": 1,
+            "timeseries": 5,
+            "cross_modal": 2
+          },
+          "agrees_original_answer_fraction": 0.6506024096385542
+        },
+        "test_iid/full_matched/T3": {
+          "questions": 53,
+          "episodes": 8,
+          "micro_accuracy": 0.6226415094339622,
+          "encoder_macro_accuracy": 0.640625,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.5,
+            0.7098214285714286
+          ],
+          "per_encoder_accuracy": {
+            "speech": 1.0,
+            "points": 0.375,
+            "vision": 1.0,
+            "mesh": 0.25,
+            "depth": 0.375,
+            "timeseries": 0.25,
+            "proprio": 0.875,
+            "flow": 1.0
+          },
+          "per_encoder_count": {
+            "speech": 8,
+            "points": 8,
+            "vision": 8,
+            "mesh": 8,
+            "depth": 8,
+            "timeseries": 4,
+            "proprio": 8,
+            "flow": 1
+          },
+          "agrees_original_answer_fraction": 0.6226415094339622
+        },
+        "test_iid/full_matched/T4": {
+          "questions": 58,
+          "episodes": 9,
+          "micro_accuracy": 0.5862068965517241,
+          "encoder_macro_accuracy": 0.5396825396825397,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.44444444444444453,
+            0.6349206349206348
+          ],
+          "per_encoder_accuracy": {
+            "mesh": 0.3333333333333333,
+            "vision": 1.0,
+            "points": 0.3333333333333333,
+            "timeseries": 0.0,
+            "depth": 0.4444444444444444,
+            "proprio": 0.6666666666666666,
+            "speech": 1.0
+          },
+          "per_encoder_count": {
+            "mesh": 9,
+            "vision": 9,
+            "points": 9,
+            "timeseries": 4,
+            "depth": 9,
+            "proprio": 9,
+            "speech": 9
+          },
+          "agrees_original_answer_fraction": 0.5862068965517241
+        },
+        "test_iid/full_matched/T5": {
+          "questions": 65,
+          "episodes": 10,
+          "micro_accuracy": 0.7230769230769231,
+          "encoder_macro_accuracy": 0.7685185185185185,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.6442708333333332,
+            0.8388888888888889
+          ],
+          "per_encoder_accuracy": {
+            "vision": 1.0,
+            "points": 0.5,
+            "force": 0.75,
+            "speech": 1.0,
+            "mesh": 0.4,
+            "proprio": 0.6,
+            "tactile": 0.6666666666666666,
+            "impact": 1.0,
+            "flow": 1.0
+          },
+          "per_encoder_count": {
+            "vision": 10,
+            "points": 10,
+            "force": 8,
+            "speech": 10,
+            "mesh": 10,
+            "proprio": 10,
+            "tactile": 3,
+            "impact": 3,
+            "flow": 1
+          },
+          "agrees_original_answer_fraction": 0.7230769230769231
+        },
+        "test_iid/full_matched/T6": {
+          "questions": 80,
+          "episodes": 10,
+          "micro_accuracy": 0.7875,
+          "encoder_macro_accuracy": 0.8021164021164022,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.7166666666666666,
+            0.882350639329806
+          ],
+          "per_encoder_accuracy": {
+            "force": 0.8333333333333334,
+            "vision": 1.0,
+            "speech": 1.0,
+            "points": 0.5,
+            "flow": 1.0,
+            "mesh": 0.8,
+            "proprio": 0.8,
+            "tactile": 0.2857142857142857,
+            "impact": 1.0
+          },
+          "per_encoder_count": {
+            "force": 18,
+            "vision": 10,
+            "speech": 10,
+            "points": 10,
+            "flow": 1,
+            "mesh": 10,
+            "proprio": 10,
+            "tactile": 7,
+            "impact": 4
+          },
+          "agrees_original_answer_fraction": 0.7875
+        },
+        "test_iid/full_matched/T8": {
+          "questions": 49,
+          "episodes": 9,
+          "micro_accuracy": 0.6938775510204082,
+          "encoder_macro_accuracy": 0.6759259259259259,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.5703703703703704,
+            0.7685185185185185
+          ],
+          "per_encoder_accuracy": {
+            "mesh": 0.3333333333333333,
+            "vision": 1.0,
+            "timeseries": 0.5,
+            "proprio": 1.0,
+            "points": 0.2222222222222222,
+            "speech": 1.0
+          },
+          "per_encoder_count": {
+            "mesh": 9,
+            "vision": 9,
+            "timeseries": 4,
+            "proprio": 9,
+            "points": 9,
+            "speech": 9
+          },
+          "agrees_original_answer_fraction": 0.6938775510204082
+        },
+        "test_visual_ood/full_matched/all": {
+          "questions": 425,
+          "episodes": 66,
+          "micro_accuracy": 0.22588235294117648,
+          "encoder_macro_accuracy": 0.3567553269421085,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.2815996372673828,
+            0.398776778328233
+          ],
+          "per_encoder_accuracy": {
+            "vision": 0.0,
+            "speech": 0.0,
+            "points": 0.24242424242424243,
+            "timeseries": 0.14285714285714285,
+            "mesh": 0.24242424242424243,
+            "depth": 0.3103448275862069,
+            "proprio": 0.3939393939393939,
+            "force": 0.5185185185185185,
+            "tactile": 0.5555555555555556,
+            "flow": 0.5,
+            "impact": 0.375,
+            "cross_modal": 1.0
+          },
+          "per_encoder_count": {
+            "vision": 66,
+            "speech": 66,
+            "points": 66,
+            "timeseries": 14,
+            "mesh": 66,
+            "depth": 29,
+            "proprio": 66,
+            "force": 27,
+            "tactile": 9,
+            "flow": 6,
+            "impact": 8,
+            "cross_modal": 2
+          },
+          "agrees_original_answer_fraction": 0.22588235294117648
+        },
+        "test_visual_ood/full_matched/T1": {
+          "questions": 40,
+          "episodes": 8,
+          "micro_accuracy": 0.15,
+          "encoder_macro_accuracy": 0.15,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.05,
+            0.25
+          ],
+          "per_encoder_accuracy": {
+            "vision": 0.0,
+            "speech": 0.0,
+            "points": 0.125,
+            "mesh": 0.125,
+            "proprio": 0.5
+          },
+          "per_encoder_count": {
+            "vision": 8,
+            "speech": 8,
+            "points": 8,
+            "mesh": 8,
+            "proprio": 8
+          },
+          "agrees_original_answer_fraction": 0.15
+        },
+        "test_visual_ood/full_matched/T2": {
+          "questions": 80,
+          "episodes": 10,
+          "micro_accuracy": 0.3,
+          "encoder_macro_accuracy": 0.41071428571428575,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.27,
+            0.45005952380952374
+          ],
+          "per_encoder_accuracy": {
+            "speech": 0.0,
+            "timeseries": 0.0,
+            "mesh": 0.6,
+            "vision": 0.0,
+            "points": 0.3,
+            "proprio": 0.3,
+            "depth": 0.3,
+            "force": 0.42857142857142855,
+            "flow": 1.0,
+            "impact": 0.0,
+            "cross_modal": 1.0,
+            "tactile": 1.0
+          },
+          "per_encoder_count": {
+            "speech": 10,
+            "timeseries": 2,
+            "mesh": 10,
+            "vision": 10,
+            "points": 10,
+            "proprio": 10,
+            "depth": 10,
+            "force": 7,
+            "flow": 1,
+            "impact": 5,
+            "cross_modal": 2,
+            "tactile": 3
+          },
+          "agrees_original_answer_fraction": 0.3
+        },
+        "test_visual_ood/full_matched/T3": {
+          "questions": 61,
+          "episodes": 9,
+          "micro_accuracy": 0.22950819672131148,
+          "encoder_macro_accuracy": 0.20138888888888887,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.15277777777777776,
+            0.2834785997732426
+          ],
+          "per_encoder_accuracy": {
+            "depth": 0.4444444444444444,
+            "timeseries": 0.16666666666666666,
+            "speech": 0.0,
+            "proprio": 0.6666666666666666,
+            "points": 0.1111111111111111,
+            "mesh": 0.2222222222222222,
+            "vision": 0.0,
+            "flow": 0.0
+          },
+          "per_encoder_count": {
+            "depth": 9,
+            "timeseries": 6,
+            "speech": 9,
+            "proprio": 9,
+            "points": 9,
+            "mesh": 9,
+            "vision": 9,
+            "flow": 1
+          },
+          "agrees_original_answer_fraction": 0.22950819672131148
+        },
+        "test_visual_ood/full_matched/T4": {
+          "questions": 62,
+          "episodes": 10,
+          "micro_accuracy": 0.14516129032258066,
+          "encoder_macro_accuracy": 0.18571428571428572,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.07607142857142857,
+            0.3
+          ],
+          "per_encoder_accuracy": {
+            "proprio": 0.4,
+            "speech": 0.0,
+            "points": 0.2,
+            "vision": 0.0,
+            "mesh": 0.0,
+            "depth": 0.2,
+            "timeseries": 0.5
+          },
+          "per_encoder_count": {
+            "proprio": 10,
+            "speech": 10,
+            "points": 10,
+            "vision": 10,
+            "mesh": 10,
+            "depth": 10,
+            "timeseries": 2
+          },
+          "agrees_original_answer_fraction": 0.14516129032258066
+        },
+        "test_visual_ood/full_matched/T5": {
+          "questions": 65,
+          "episodes": 10,
+          "micro_accuracy": 0.23076923076923078,
+          "encoder_macro_accuracy": 0.3375,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.15714285714285717,
+            0.3989118303571429
+          ],
+          "per_encoder_accuracy": {
+            "vision": 0.0,
+            "mesh": 0.3,
+            "speech": 0.0,
+            "flow": 0.5,
+            "proprio": 0.1,
+            "points": 0.3,
+            "tactile": 1.0,
+            "force": 0.5
+          },
+          "per_encoder_count": {
+            "vision": 10,
+            "mesh": 10,
+            "speech": 10,
+            "flow": 4,
+            "proprio": 10,
+            "points": 10,
+            "tactile": 1,
+            "force": 10
+          },
+          "agrees_original_answer_fraction": 0.23076923076923078
+        },
+        "test_visual_ood/full_matched/T6": {
+          "questions": 68,
+          "episodes": 10,
+          "micro_accuracy": 0.23529411764705882,
+          "encoder_macro_accuracy": 0.30000000000000004,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.225,
+            0.3875
+          ],
+          "per_encoder_accuracy": {
+            "points": 0.3,
+            "vision": 0.0,
+            "force": 0.6,
+            "tactile": 0.2,
+            "mesh": 0.2,
+            "speech": 0.0,
+            "proprio": 0.1,
+            "impact": 1.0
+          },
+          "per_encoder_count": {
+            "points": 10,
+            "vision": 10,
+            "force": 10,
+            "tactile": 5,
+            "mesh": 10,
+            "speech": 10,
+            "proprio": 10,
+            "impact": 3
+          },
+          "agrees_original_answer_fraction": 0.23529411764705882
+        },
+        "test_visual_ood/full_matched/T8": {
+          "questions": 49,
+          "episodes": 9,
+          "micro_accuracy": 0.24489795918367346,
+          "encoder_macro_accuracy": 0.22222222222222224,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.14814814814814814,
+            0.2962962962962963
+          ],
+          "per_encoder_accuracy": {
+            "points": 0.3333333333333333,
+            "mesh": 0.2222222222222222,
+            "speech": 0.0,
+            "timeseries": 0.0,
+            "proprio": 0.7777777777777778,
+            "vision": 0.0
+          },
+          "per_encoder_count": {
+            "points": 9,
+            "mesh": 9,
+            "speech": 9,
+            "timeseries": 4,
+            "proprio": 9,
+            "vision": 9
+          },
+          "agrees_original_answer_fraction": 0.24489795918367346
+        }
+      },
+      "qa_checkpoint_sha256": "7adf00b897c61f661699cdccfadda81ecad442639b4faaf33942970cdcf3d980"
+    },
+    {
+      "model": "Llama-3.2-1B-Instruct",
+      "execution_track": "joint_action",
+      "execution_phase_step": 4800,
+      "execution_checkpoint_sha256": "cd4712cbabaa4df25671c8a110db43520a72ff423cf833658ea2a950d82509d1",
+      "execution": {
+        "all": {
+          "episodes": 209,
+          "successes": 105,
+          "success_rate": 0.5023923444976076,
+          "episode_bootstrap_ci95": [
+            0.4400717703349283,
+            0.569377990430622
+          ],
+          "geometry_flags_diagnostic_only": 1
+        },
+        "test_iid": {
+          "episodes": 69,
+          "successes": 57,
+          "success_rate": 0.8260869565217391,
+          "episode_bootstrap_ci95": [
+            0.7246376811594203,
+            0.9130434782608695
+          ],
+          "geometry_flags_diagnostic_only": 0
+        },
+        "T1": {
+          "episodes": 29,
+          "successes": 9,
+          "success_rate": 0.3103448275862069,
+          "episode_bootstrap_ci95": [
+            0.13793103448275862,
+            0.4827586206896552
+          ],
+          "geometry_flags_diagnostic_only": 0
+        },
+        "test_compositional": {
+          "episodes": 70,
+          "successes": 34,
+          "success_rate": 0.4857142857142857,
+          "episode_bootstrap_ci95": [
+            0.37142857142857144,
+            0.6
+          ],
+          "geometry_flags_diagnostic_only": 1
+        },
+        "test_visual_ood": {
+          "episodes": 70,
+          "successes": 14,
+          "success_rate": 0.2,
+          "episode_bootstrap_ci95": [
+            0.1,
+            0.2857142857142857
+          ],
+          "geometry_flags_diagnostic_only": 0
+        },
+        "T2": {
+          "episodes": 30,
+          "successes": 19,
+          "success_rate": 0.6333333333333333,
+          "episode_bootstrap_ci95": [
+            0.4666666666666667,
+            0.8
+          ],
+          "geometry_flags_diagnostic_only": 0
+        },
+        "T3": {
+          "episodes": 30,
+          "successes": 6,
+          "success_rate": 0.2,
+          "episode_bootstrap_ci95": [
+            0.06666666666666667,
+            0.36666666666666664
+          ],
+          "geometry_flags_diagnostic_only": 0
+        },
+        "T4": {
+          "episodes": 30,
+          "successes": 9,
+          "success_rate": 0.3,
+          "episode_bootstrap_ci95": [
+            0.13333333333333333,
+            0.4666666666666667
+          ],
+          "geometry_flags_diagnostic_only": 0
+        },
+        "T5": {
+          "episodes": 30,
+          "successes": 29,
+          "success_rate": 0.9666666666666667,
+          "episode_bootstrap_ci95": [
+            0.9,
+            1.0
+          ],
+          "geometry_flags_diagnostic_only": 0
+        },
+        "T6": {
+          "episodes": 30,
+          "successes": 25,
+          "success_rate": 0.8333333333333334,
+          "episode_bootstrap_ci95": [
+            0.7,
+            0.9666666666666667
+          ],
+          "geometry_flags_diagnostic_only": 0
+        },
+        "T8": {
+          "episodes": 30,
+          "successes": 8,
+          "success_rate": 0.26666666666666666,
+          "episode_bootstrap_ci95": [
+            0.13333333333333333,
+            0.43333333333333335
+          ],
+          "geometry_flags_diagnostic_only": 1
+        }
+      },
+      "ee": {
+        "all": {
+          "frames": 18430,
+          "episodes": 194,
+          "absolute_target_mae_cm": 0.10928017633255027,
+          "delta_mae_cm": 0.10928017633255027,
+          "delta_mae_episode_bootstrap_ci95_cm": [
+            0.09559916193067779,
+            0.12242453290833288
+          ],
+          "next_observed_mae_cm": 0.10924862541918864,
+          "gripper_accuracy": 0.970482908301682,
+          "gripper_open_f1": 0.978636506440465,
+          "gripper_positive_definition": "finger opening > 0.02 m (open)"
+        },
+        "test_compositional": {
+          "frames": 6365,
+          "episodes": 67,
+          "absolute_target_mae_cm": 0.13080248879127931,
+          "delta_mae_cm": 0.13080248879127931,
+          "delta_mae_episode_bootstrap_ci95_cm": [
+            0.10406679040049652,
+            0.16035387426390527
+          ],
+          "next_observed_mae_cm": 0.13076412394911327,
+          "gripper_accuracy": 0.9355852317360566,
+          "gripper_open_f1": 0.9515938606847698,
+          "gripper_positive_definition": "finger opening > 0.02 m (open)"
+        },
+        "T1": {
+          "frames": 2280,
+          "episodes": 24,
+          "absolute_target_mae_cm": 0.19010121883107592,
+          "delta_mae_cm": 0.19010121883107592,
+          "delta_mae_episode_bootstrap_ci95_cm": [
+            0.1463018834319072,
+            0.22878149711051313
+          ],
+          "next_observed_mae_cm": 0.19005437598772054,
+          "gripper_accuracy": 0.9258771929824562,
+          "gripper_open_f1": 0.9134664618535586,
+          "gripper_positive_definition": "finger opening > 0.02 m (open)"
+        },
+        "T2": {
+          "frames": 2660,
+          "episodes": 28,
+          "absolute_target_mae_cm": 0.09145614431608169,
+          "delta_mae_cm": 0.09145614431608169,
+          "delta_mae_episode_bootstrap_ci95_cm": [
+            0.05948277030149571,
+            0.12455041468552557
+          ],
+          "next_observed_mae_cm": 0.09142073569429822,
+          "gripper_accuracy": 1.0,
+          "gripper_open_f1": 1.0,
+          "gripper_positive_definition": "finger opening > 0.02 m (open)"
+        },
+        "T3": {
+          "frames": 2565,
+          "episodes": 27,
+          "absolute_target_mae_cm": 0.16886584227911486,
+          "delta_mae_cm": 0.16886584227911486,
+          "delta_mae_episode_bootstrap_ci95_cm": [
+            0.13181668785402337,
+            0.19906696367898788
+          ],
+          "next_observed_mae_cm": 0.16882229462063092,
+          "gripper_accuracy": 0.9317738791423001,
+          "gripper_open_f1": 0.9206349206349206,
+          "gripper_positive_definition": "finger opening > 0.02 m (open)"
+        },
+        "T4": {
+          "frames": 2755,
+          "episodes": 29,
+          "absolute_target_mae_cm": 0.16276794583570486,
+          "delta_mae_cm": 0.16276794583570486,
+          "delta_mae_episode_bootstrap_ci95_cm": [
+            0.12666201133505794,
+            0.19431728222792355
+          ],
+          "next_observed_mae_cm": 0.162721831041613,
+          "gripper_accuracy": 0.9408348457350272,
+          "gripper_open_f1": 0.9315413691726165,
+          "gripper_positive_definition": "finger opening > 0.02 m (open)"
+        },
+        "T5": {
+          "frames": 2850,
+          "episodes": 30,
+          "absolute_target_mae_cm": 0.045221130765296456,
+          "delta_mae_cm": 0.045221130765296456,
+          "delta_mae_episode_bootstrap_ci95_cm": [
+            0.03413562894922379,
+            0.056551535664220214
+          ],
+          "next_observed_mae_cm": 0.0451781484728532,
+          "gripper_accuracy": 1.0,
+          "gripper_open_f1": 1.0,
+          "gripper_positive_definition": "finger opening > 0.02 m (open)"
+        },
+        "T6": {
+          "frames": 2850,
+          "episodes": 30,
+          "absolute_target_mae_cm": 0.04250915851558378,
+          "delta_mae_cm": 0.04250915851558378,
+          "delta_mae_episode_bootstrap_ci95_cm": [
+            0.03281999936700275,
+            0.05245805399952733
+          ],
+          "next_observed_mae_cm": 0.042484704502204665,
+          "gripper_accuracy": 1.0,
+          "gripper_open_f1": 1.0,
+          "gripper_positive_definition": "finger opening > 0.02 m (open)"
+        },
+        "T8": {
+          "frames": 2470,
+          "episodes": 26,
+          "absolute_target_mae_cm": 0.08329215640464217,
+          "delta_mae_cm": 0.08329215640464217,
+          "delta_mae_episode_bootstrap_ci95_cm": [
+            0.053126194003035275,
+            0.11550886260409914
+          ],
+          "next_observed_mae_cm": 0.08331257938313098,
+          "gripper_accuracy": 0.9850202429149798,
+          "gripper_open_f1": 0.9832199546485261,
+          "gripper_positive_definition": "finger opening > 0.02 m (open)"
+        },
+        "test_iid": {
+          "frames": 5795,
+          "episodes": 61,
+          "absolute_target_mae_cm": 0.02489740062390299,
+          "delta_mae_cm": 0.02489740062390299,
+          "delta_mae_episode_bootstrap_ci95_cm": [
+            0.02412433034622466,
+            0.025671076355208208
+          ],
+          "next_observed_mae_cm": 0.02492099737671563,
+          "gripper_accuracy": 0.9994823123382226,
+          "gripper_open_f1": 0.999633923123856,
+          "gripper_positive_definition": "finger opening > 0.02 m (open)"
+        },
+        "test_visual_ood": {
+          "frames": 6270,
+          "episodes": 66,
+          "absolute_target_mae_cm": 0.16542190941577206,
+          "delta_mae_cm": 0.16542190941577206,
+          "delta_mae_episode_bootstrap_ci95_cm": [
+            0.15217342263572045,
+            0.17847884083919147
+          ],
+          "next_observed_mae_cm": 0.16534630585988416,
+          "gripper_accuracy": 0.9791068580542265,
+          "gripper_open_f1": 0.9851119445391522,
+          "gripper_positive_definition": "finger opening > 0.02 m (open)"
+        }
+      },
+      "qa_track": "qa",
+      "qa_phase_step": 1100,
+      "qa": {
+        "test_compositional/full_matched/all": {
+          "questions": 420,
+          "episodes": 67,
+          "micro_accuracy": 0.5928571428571429,
+          "encoder_macro_accuracy": 0.5628090955286084,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.47405282839051505,
+            0.6234894945296959
+          ],
+          "per_encoder_accuracy": {
+            "vision": 1.0,
+            "speech": 1.0,
+            "points": 0.29850746268656714,
+            "proprio": 0.6417910447761194,
+            "tactile": 0.625,
+            "flow": 0.6,
+            "mesh": 0.3283582089552239,
+            "force": 0.4444444444444444,
+            "impact": 0.4,
+            "depth": 0.3103448275862069,
+            "timeseries": 0.10526315789473684,
+            "cross_modal": 1.0
+          },
+          "per_encoder_count": {
+            "vision": 67,
+            "speech": 67,
+            "points": 67,
+            "proprio": 67,
+            "tactile": 8,
+            "flow": 5,
+            "mesh": 67,
+            "force": 18,
+            "impact": 5,
+            "depth": 29,
+            "timeseries": 19,
+            "cross_modal": 1
+          },
+          "agrees_original_answer_fraction": 0.5928571428571429
+        },
+        "test_compositional/full_matched/T1": {
+          "questions": 51,
+          "episodes": 10,
+          "micro_accuracy": 0.6274509803921569,
+          "encoder_macro_accuracy": 0.5333333333333333,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.48333333333333334,
+            0.6666666666666666
+          ],
+          "per_encoder_accuracy": {
+            "vision": 1.0,
+            "speech": 1.0,
+            "points": 0.3,
+            "mesh": 0.2,
+            "proprio": 0.7,
+            "timeseries": 0.0
+          },
+          "per_encoder_count": {
+            "vision": 10,
+            "speech": 10,
+            "points": 10,
+            "mesh": 10,
+            "proprio": 10,
+            "timeseries": 1
+          },
+          "agrees_original_answer_fraction": 0.6274509803921569
+        },
+        "test_compositional/full_matched/T2": {
+          "questions": 75,
+          "episodes": 9,
+          "micro_accuracy": 0.6,
+          "encoder_macro_accuracy": 0.611111111111111,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.5191203703703704,
+            0.6759259259259259
+          ],
+          "per_encoder_accuracy": {
+            "proprio": 0.7777777777777778,
+            "tactile": 1.0,
+            "points": 0.3333333333333333,
+            "impact": 0.3333333333333333,
+            "vision": 1.0,
+            "mesh": 0.5555555555555556,
+            "force": 0.3333333333333333,
+            "depth": 0.3333333333333333,
+            "speech": 1.0,
+            "flow": 0.5,
+            "cross_modal": 1.0,
+            "timeseries": 0.16666666666666666
+          },
+          "per_encoder_count": {
+            "proprio": 9,
+            "tactile": 3,
+            "points": 9,
+            "impact": 3,
+            "vision": 9,
+            "mesh": 9,
+            "force": 6,
+            "depth": 9,
+            "speech": 9,
+            "flow": 2,
+            "cross_modal": 1,
+            "timeseries": 6
+          },
+          "agrees_original_answer_fraction": 0.6
+        },
+        "test_compositional/full_matched/T3": {
+          "questions": 67,
+          "episodes": 10,
+          "micro_accuracy": 0.5373134328358209,
+          "encoder_macro_accuracy": 0.44999999999999996,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.375,
+            0.5860714285714282
+          ],
+          "per_encoder_accuracy": {
+            "flow": 0.0,
+            "points": 0.5,
+            "vision": 1.0,
+            "mesh": 0.2,
+            "proprio": 0.5,
+            "speech": 1.0,
+            "depth": 0.4,
+            "timeseries": 0.0
+          },
+          "per_encoder_count": {
+            "flow": 1,
+            "points": 10,
+            "vision": 10,
+            "mesh": 10,
+            "proprio": 10,
+            "speech": 10,
+            "depth": 10,
+            "timeseries": 6
+          },
+          "agrees_original_answer_fraction": 0.5373134328358209
+        },
+        "test_compositional/full_matched/T4": {
+          "questions": 63,
+          "episodes": 10,
+          "micro_accuracy": 0.47619047619047616,
+          "encoder_macro_accuracy": 0.42857142857142855,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.35714285714285715,
+            0.5166666666666667
+          ],
+          "per_encoder_accuracy": {
+            "speech": 1.0,
+            "proprio": 0.4,
+            "vision": 1.0,
+            "points": 0.3,
+            "depth": 0.2,
+            "mesh": 0.1,
+            "timeseries": 0.0
+          },
+          "per_encoder_count": {
+            "speech": 10,
+            "proprio": 10,
+            "vision": 10,
+            "points": 10,
+            "depth": 10,
+            "mesh": 10,
+            "timeseries": 3
+          },
+          "agrees_original_answer_fraction": 0.47619047619047616
+        },
+        "test_compositional/full_matched/T5": {
+          "questions": 56,
+          "episodes": 10,
+          "micro_accuracy": 0.6964285714285714,
+          "encoder_macro_accuracy": 0.75,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.6714285714285714,
+            0.7875000000000001
+          ],
+          "per_encoder_accuracy": {
+            "vision": 1.0,
+            "force": 0.5,
+            "proprio": 0.7,
+            "tactile": 1.0,
+            "speech": 1.0,
+            "mesh": 0.5,
+            "flow": 1.0,
+            "points": 0.3
+          },
+          "per_encoder_count": {
+            "vision": 10,
+            "force": 4,
+            "proprio": 10,
+            "tactile": 1,
+            "speech": 10,
+            "mesh": 10,
+            "flow": 1,
+            "points": 10
+          },
+          "agrees_original_answer_fraction": 0.6964285714285714
+        },
+        "test_compositional/full_matched/T6": {
+          "questions": 65,
+          "episodes": 10,
+          "micro_accuracy": 0.6,
+          "encoder_macro_accuracy": 0.6055555555555556,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.4375,
+            0.7142857142857143
+          ],
+          "per_encoder_accuracy": {
+            "mesh": 0.5,
+            "speech": 1.0,
+            "points": 0.1,
+            "tactile": 0.25,
+            "proprio": 0.6,
+            "impact": 0.5,
+            "vision": 1.0,
+            "force": 0.5,
+            "flow": 1.0
+          },
+          "per_encoder_count": {
+            "mesh": 10,
+            "speech": 10,
+            "points": 10,
+            "tactile": 4,
+            "proprio": 10,
+            "impact": 2,
+            "vision": 10,
+            "force": 8,
+            "flow": 1
+          },
+          "agrees_original_answer_fraction": 0.6
+        },
+        "test_compositional/full_matched/T8": {
+          "questions": 43,
+          "episodes": 8,
+          "micro_accuracy": 0.6511627906976745,
+          "encoder_macro_accuracy": 0.6180555555555556,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.5208333333333334,
+            0.75
+          ],
+          "per_encoder_accuracy": {
+            "speech": 1.0,
+            "points": 0.25,
+            "mesh": 0.25,
+            "vision": 1.0,
+            "timeseries": 0.3333333333333333,
+            "proprio": 0.875
+          },
+          "per_encoder_count": {
+            "speech": 8,
+            "points": 8,
+            "mesh": 8,
+            "vision": 8,
+            "timeseries": 3,
+            "proprio": 8
+          },
+          "agrees_original_answer_fraction": 0.6511627906976745
+        },
+        "test_iid/full_matched/all": {
+          "questions": 418,
+          "episodes": 61,
+          "micro_accuracy": 0.6866028708133971,
+          "encoder_macro_accuracy": 0.7092863832165905,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.6544214564185434,
+            0.7490538636693054
+          ],
+          "per_encoder_accuracy": {
+            "vision": 1.0,
+            "speech": 1.0,
+            "points": 0.36065573770491804,
+            "proprio": 0.819672131147541,
+            "force": 0.6857142857142857,
+            "mesh": 0.4426229508196721,
+            "impact": 1.0,
+            "depth": 0.34615384615384615,
+            "timeseries": 0.29411764705882354,
+            "flow": 1.0,
+            "tactile": 0.5625,
+            "cross_modal": 1.0
+          },
+          "per_encoder_count": {
+            "vision": 61,
+            "speech": 61,
+            "points": 61,
+            "proprio": 61,
+            "force": 35,
+            "mesh": 61,
+            "impact": 13,
+            "depth": 26,
+            "timeseries": 17,
+            "flow": 4,
+            "tactile": 16,
+            "cross_modal": 2
+          },
+          "agrees_original_answer_fraction": 0.6866028708133971
+        },
+        "test_iid/full_matched/T1": {
+          "questions": 30,
+          "episodes": 6,
+          "micro_accuracy": 0.7333333333333333,
+          "encoder_macro_accuracy": 0.7333333333333334,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.6333333333333333,
+            0.8666666666666666
+          ],
+          "per_encoder_accuracy": {
+            "vision": 1.0,
+            "speech": 1.0,
+            "points": 0.3333333333333333,
+            "mesh": 0.3333333333333333,
+            "proprio": 1.0
+          },
+          "per_encoder_count": {
+            "vision": 6,
+            "speech": 6,
+            "points": 6,
+            "mesh": 6,
+            "proprio": 6
+          },
+          "agrees_original_answer_fraction": 0.7333333333333333
+        },
+        "test_iid/full_matched/T2": {
+          "questions": 83,
+          "episodes": 9,
+          "micro_accuracy": 0.6506024096385542,
+          "encoder_macro_accuracy": 0.7046296296296296,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.5733333333333334,
+            0.7792063492063492
+          ],
+          "per_encoder_accuracy": {
+            "speech": 1.0,
+            "points": 0.2222222222222222,
+            "proprio": 0.8888888888888888,
+            "force": 0.3333333333333333,
+            "mesh": 0.5555555555555556,
+            "impact": 1.0,
+            "vision": 1.0,
+            "depth": 0.2222222222222222,
+            "tactile": 0.8333333333333334,
+            "flow": 1.0,
+            "timeseries": 0.4,
+            "cross_modal": 1.0
+          },
+          "per_encoder_count": {
+            "speech": 9,
+            "points": 9,
+            "proprio": 9,
+            "force": 9,
+            "mesh": 9,
+            "impact": 6,
+            "vision": 9,
+            "depth": 9,
+            "tactile": 6,
+            "flow": 1,
+            "timeseries": 5,
+            "cross_modal": 2
+          },
+          "agrees_original_answer_fraction": 0.6506024096385542
+        },
+        "test_iid/full_matched/T3": {
+          "questions": 53,
+          "episodes": 8,
+          "micro_accuracy": 0.6226415094339622,
+          "encoder_macro_accuracy": 0.640625,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.5,
+            0.7098214285714286
+          ],
+          "per_encoder_accuracy": {
+            "speech": 1.0,
+            "points": 0.375,
+            "vision": 1.0,
+            "mesh": 0.25,
+            "depth": 0.375,
+            "timeseries": 0.25,
+            "proprio": 0.875,
+            "flow": 1.0
+          },
+          "per_encoder_count": {
+            "speech": 8,
+            "points": 8,
+            "vision": 8,
+            "mesh": 8,
+            "depth": 8,
+            "timeseries": 4,
+            "proprio": 8,
+            "flow": 1
+          },
+          "agrees_original_answer_fraction": 0.6226415094339622
+        },
+        "test_iid/full_matched/T4": {
+          "questions": 58,
+          "episodes": 9,
+          "micro_accuracy": 0.5862068965517241,
+          "encoder_macro_accuracy": 0.5396825396825397,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.44444444444444453,
+            0.6349206349206348
+          ],
+          "per_encoder_accuracy": {
+            "mesh": 0.3333333333333333,
+            "vision": 1.0,
+            "points": 0.3333333333333333,
+            "timeseries": 0.0,
+            "depth": 0.4444444444444444,
+            "proprio": 0.6666666666666666,
+            "speech": 1.0
+          },
+          "per_encoder_count": {
+            "mesh": 9,
+            "vision": 9,
+            "points": 9,
+            "timeseries": 4,
+            "depth": 9,
+            "proprio": 9,
+            "speech": 9
+          },
+          "agrees_original_answer_fraction": 0.5862068965517241
+        },
+        "test_iid/full_matched/T5": {
+          "questions": 65,
+          "episodes": 10,
+          "micro_accuracy": 0.7230769230769231,
+          "encoder_macro_accuracy": 0.7685185185185185,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.6442708333333332,
+            0.8388888888888889
+          ],
+          "per_encoder_accuracy": {
+            "vision": 1.0,
+            "points": 0.5,
+            "force": 0.75,
+            "speech": 1.0,
+            "mesh": 0.4,
+            "proprio": 0.6,
+            "tactile": 0.6666666666666666,
+            "impact": 1.0,
+            "flow": 1.0
+          },
+          "per_encoder_count": {
+            "vision": 10,
+            "points": 10,
+            "force": 8,
+            "speech": 10,
+            "mesh": 10,
+            "proprio": 10,
+            "tactile": 3,
+            "impact": 3,
+            "flow": 1
+          },
+          "agrees_original_answer_fraction": 0.7230769230769231
+        },
+        "test_iid/full_matched/T6": {
+          "questions": 80,
+          "episodes": 10,
+          "micro_accuracy": 0.7875,
+          "encoder_macro_accuracy": 0.8021164021164022,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.7166666666666666,
+            0.882350639329806
+          ],
+          "per_encoder_accuracy": {
+            "force": 0.8333333333333334,
+            "vision": 1.0,
+            "speech": 1.0,
+            "points": 0.5,
+            "flow": 1.0,
+            "mesh": 0.8,
+            "proprio": 0.8,
+            "tactile": 0.2857142857142857,
+            "impact": 1.0
+          },
+          "per_encoder_count": {
+            "force": 18,
+            "vision": 10,
+            "speech": 10,
+            "points": 10,
+            "flow": 1,
+            "mesh": 10,
+            "proprio": 10,
+            "tactile": 7,
+            "impact": 4
+          },
+          "agrees_original_answer_fraction": 0.7875
+        },
+        "test_iid/full_matched/T8": {
+          "questions": 49,
+          "episodes": 9,
+          "micro_accuracy": 0.6938775510204082,
+          "encoder_macro_accuracy": 0.6759259259259259,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.5703703703703704,
+            0.7685185185185185
+          ],
+          "per_encoder_accuracy": {
+            "mesh": 0.3333333333333333,
+            "vision": 1.0,
+            "timeseries": 0.5,
+            "proprio": 1.0,
+            "points": 0.2222222222222222,
+            "speech": 1.0
+          },
+          "per_encoder_count": {
+            "mesh": 9,
+            "vision": 9,
+            "timeseries": 4,
+            "proprio": 9,
+            "points": 9,
+            "speech": 9
+          },
+          "agrees_original_answer_fraction": 0.6938775510204082
+        },
+        "test_visual_ood/full_matched/all": {
+          "questions": 425,
+          "episodes": 66,
+          "micro_accuracy": 0.22588235294117648,
+          "encoder_macro_accuracy": 0.3567553269421085,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.2815996372673828,
+            0.398776778328233
+          ],
+          "per_encoder_accuracy": {
+            "vision": 0.0,
+            "speech": 0.0,
+            "points": 0.24242424242424243,
+            "timeseries": 0.14285714285714285,
+            "mesh": 0.24242424242424243,
+            "depth": 0.3103448275862069,
+            "proprio": 0.3939393939393939,
+            "force": 0.5185185185185185,
+            "tactile": 0.5555555555555556,
+            "flow": 0.5,
+            "impact": 0.375,
+            "cross_modal": 1.0
+          },
+          "per_encoder_count": {
+            "vision": 66,
+            "speech": 66,
+            "points": 66,
+            "timeseries": 14,
+            "mesh": 66,
+            "depth": 29,
+            "proprio": 66,
+            "force": 27,
+            "tactile": 9,
+            "flow": 6,
+            "impact": 8,
+            "cross_modal": 2
+          },
+          "agrees_original_answer_fraction": 0.22588235294117648
+        },
+        "test_visual_ood/full_matched/T1": {
+          "questions": 40,
+          "episodes": 8,
+          "micro_accuracy": 0.15,
+          "encoder_macro_accuracy": 0.15,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.05,
+            0.25
+          ],
+          "per_encoder_accuracy": {
+            "vision": 0.0,
+            "speech": 0.0,
+            "points": 0.125,
+            "mesh": 0.125,
+            "proprio": 0.5
+          },
+          "per_encoder_count": {
+            "vision": 8,
+            "speech": 8,
+            "points": 8,
+            "mesh": 8,
+            "proprio": 8
+          },
+          "agrees_original_answer_fraction": 0.15
+        },
+        "test_visual_ood/full_matched/T2": {
+          "questions": 80,
+          "episodes": 10,
+          "micro_accuracy": 0.3,
+          "encoder_macro_accuracy": 0.41071428571428575,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.27,
+            0.45005952380952374
+          ],
+          "per_encoder_accuracy": {
+            "speech": 0.0,
+            "timeseries": 0.0,
+            "mesh": 0.6,
+            "vision": 0.0,
+            "points": 0.3,
+            "proprio": 0.3,
+            "depth": 0.3,
+            "force": 0.42857142857142855,
+            "flow": 1.0,
+            "impact": 0.0,
+            "cross_modal": 1.0,
+            "tactile": 1.0
+          },
+          "per_encoder_count": {
+            "speech": 10,
+            "timeseries": 2,
+            "mesh": 10,
+            "vision": 10,
+            "points": 10,
+            "proprio": 10,
+            "depth": 10,
+            "force": 7,
+            "flow": 1,
+            "impact": 5,
+            "cross_modal": 2,
+            "tactile": 3
+          },
+          "agrees_original_answer_fraction": 0.3
+        },
+        "test_visual_ood/full_matched/T3": {
+          "questions": 61,
+          "episodes": 9,
+          "micro_accuracy": 0.22950819672131148,
+          "encoder_macro_accuracy": 0.20138888888888887,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.15277777777777776,
+            0.2834785997732426
+          ],
+          "per_encoder_accuracy": {
+            "depth": 0.4444444444444444,
+            "timeseries": 0.16666666666666666,
+            "speech": 0.0,
+            "proprio": 0.6666666666666666,
+            "points": 0.1111111111111111,
+            "mesh": 0.2222222222222222,
+            "vision": 0.0,
+            "flow": 0.0
+          },
+          "per_encoder_count": {
+            "depth": 9,
+            "timeseries": 6,
+            "speech": 9,
+            "proprio": 9,
+            "points": 9,
+            "mesh": 9,
+            "vision": 9,
+            "flow": 1
+          },
+          "agrees_original_answer_fraction": 0.22950819672131148
+        },
+        "test_visual_ood/full_matched/T4": {
+          "questions": 62,
+          "episodes": 10,
+          "micro_accuracy": 0.14516129032258066,
+          "encoder_macro_accuracy": 0.18571428571428572,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.07607142857142857,
+            0.3
+          ],
+          "per_encoder_accuracy": {
+            "proprio": 0.4,
+            "speech": 0.0,
+            "points": 0.2,
+            "vision": 0.0,
+            "mesh": 0.0,
+            "depth": 0.2,
+            "timeseries": 0.5
+          },
+          "per_encoder_count": {
+            "proprio": 10,
+            "speech": 10,
+            "points": 10,
+            "vision": 10,
+            "mesh": 10,
+            "depth": 10,
+            "timeseries": 2
+          },
+          "agrees_original_answer_fraction": 0.14516129032258066
+        },
+        "test_visual_ood/full_matched/T5": {
+          "questions": 65,
+          "episodes": 10,
+          "micro_accuracy": 0.23076923076923078,
+          "encoder_macro_accuracy": 0.3375,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.15714285714285717,
+            0.3989118303571429
+          ],
+          "per_encoder_accuracy": {
+            "vision": 0.0,
+            "mesh": 0.3,
+            "speech": 0.0,
+            "flow": 0.5,
+            "proprio": 0.1,
+            "points": 0.3,
+            "tactile": 1.0,
+            "force": 0.5
+          },
+          "per_encoder_count": {
+            "vision": 10,
+            "mesh": 10,
+            "speech": 10,
+            "flow": 4,
+            "proprio": 10,
+            "points": 10,
+            "tactile": 1,
+            "force": 10
+          },
+          "agrees_original_answer_fraction": 0.23076923076923078
+        },
+        "test_visual_ood/full_matched/T6": {
+          "questions": 68,
+          "episodes": 10,
+          "micro_accuracy": 0.23529411764705882,
+          "encoder_macro_accuracy": 0.30000000000000004,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.225,
+            0.3875
+          ],
+          "per_encoder_accuracy": {
+            "points": 0.3,
+            "vision": 0.0,
+            "force": 0.6,
+            "tactile": 0.2,
+            "mesh": 0.2,
+            "speech": 0.0,
+            "proprio": 0.1,
+            "impact": 1.0
+          },
+          "per_encoder_count": {
+            "points": 10,
+            "vision": 10,
+            "force": 10,
+            "tactile": 5,
+            "mesh": 10,
+            "speech": 10,
+            "proprio": 10,
+            "impact": 3
+          },
+          "agrees_original_answer_fraction": 0.23529411764705882
+        },
+        "test_visual_ood/full_matched/T8": {
+          "questions": 49,
+          "episodes": 9,
+          "micro_accuracy": 0.24489795918367346,
+          "encoder_macro_accuracy": 0.22222222222222224,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.14814814814814814,
+            0.2962962962962963
+          ],
+          "per_encoder_accuracy": {
+            "points": 0.3333333333333333,
+            "mesh": 0.2222222222222222,
+            "speech": 0.0,
+            "timeseries": 0.0,
+            "proprio": 0.7777777777777778,
+            "vision": 0.0
+          },
+          "per_encoder_count": {
+            "points": 9,
+            "mesh": 9,
+            "speech": 9,
+            "timeseries": 4,
+            "proprio": 9,
+            "vision": 9
+          },
+          "agrees_original_answer_fraction": 0.24489795918367346
+        }
+      },
+      "qa_checkpoint_sha256": "7adf00b897c61f661699cdccfadda81ecad442639b4faaf33942970cdcf3d980",
+      "qa_retention_same_execution_checkpoint": {
+        "test_compositional/full_matched/all": {
+          "questions": 420,
+          "episodes": 67,
+          "micro_accuracy": 0.430952380952381,
+          "encoder_macro_accuracy": 0.48815080927285326,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.37941981340645914,
+            0.5506299343154336
+          ],
+          "per_encoder_accuracy": {
+            "vision": 0.5671641791044776,
+            "speech": 0.6417910447761194,
+            "points": 0.2835820895522388,
+            "proprio": 0.4925373134328358,
+            "tactile": 0.75,
+            "flow": 0.6,
+            "mesh": 0.34328358208955223,
+            "force": 0.3888888888888889,
+            "impact": 0.6,
+            "depth": 0.13793103448275862,
+            "timeseries": 0.05263157894736842,
+            "cross_modal": 1.0
+          },
+          "per_encoder_count": {
+            "vision": 67,
+            "speech": 67,
+            "points": 67,
+            "proprio": 67,
+            "tactile": 8,
+            "flow": 5,
+            "mesh": 67,
+            "force": 18,
+            "impact": 5,
+            "depth": 29,
+            "timeseries": 19,
+            "cross_modal": 1
+          },
+          "agrees_original_answer_fraction": 0.430952380952381
+        },
+        "test_compositional/full_matched/T1": {
+          "questions": 51,
+          "episodes": 10,
+          "micro_accuracy": 0.39215686274509803,
+          "encoder_macro_accuracy": 0.3333333333333333,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.18333333333333335,
+            0.5599999999999999
+          ],
+          "per_encoder_accuracy": {
+            "vision": 0.6,
+            "speech": 0.6,
+            "points": 0.2,
+            "mesh": 0.1,
+            "proprio": 0.5,
+            "timeseries": 0.0
+          },
+          "per_encoder_count": {
+            "vision": 10,
+            "speech": 10,
+            "points": 10,
+            "mesh": 10,
+            "proprio": 10,
+            "timeseries": 1
+          },
+          "agrees_original_answer_fraction": 0.39215686274509803
+        },
+        "test_compositional/full_matched/T2": {
+          "questions": 75,
+          "episodes": 9,
+          "micro_accuracy": 0.48,
+          "encoder_macro_accuracy": 0.5416666666666667,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.38649305555555563,
+            0.6534804894179893
+          ],
+          "per_encoder_accuracy": {
+            "proprio": 0.4444444444444444,
+            "tactile": 1.0,
+            "points": 0.3333333333333333,
+            "impact": 0.6666666666666666,
+            "vision": 0.8888888888888888,
+            "mesh": 0.4444444444444444,
+            "force": 0.16666666666666666,
+            "depth": 0.0,
+            "speech": 0.8888888888888888,
+            "flow": 0.5,
+            "cross_modal": 1.0,
+            "timeseries": 0.16666666666666666
+          },
+          "per_encoder_count": {
+            "proprio": 9,
+            "tactile": 3,
+            "points": 9,
+            "impact": 3,
+            "vision": 9,
+            "mesh": 9,
+            "force": 6,
+            "depth": 9,
+            "speech": 9,
+            "flow": 2,
+            "cross_modal": 1,
+            "timeseries": 6
+          },
+          "agrees_original_answer_fraction": 0.48
+        },
+        "test_compositional/full_matched/T3": {
+          "questions": 67,
+          "episodes": 10,
+          "micro_accuracy": 0.3582089552238806,
+          "encoder_macro_accuracy": 0.30000000000000004,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.2,
+            0.4428571428571428
+          ],
+          "per_encoder_accuracy": {
+            "flow": 0.0,
+            "points": 0.4,
+            "vision": 0.4,
+            "mesh": 0.1,
+            "proprio": 0.4,
+            "speech": 0.8,
+            "depth": 0.3,
+            "timeseries": 0.0
+          },
+          "per_encoder_count": {
+            "flow": 1,
+            "points": 10,
+            "vision": 10,
+            "mesh": 10,
+            "proprio": 10,
+            "speech": 10,
+            "depth": 10,
+            "timeseries": 6
+          },
+          "agrees_original_answer_fraction": 0.3582089552238806
+        },
+        "test_compositional/full_matched/T4": {
+          "questions": 63,
+          "episodes": 10,
+          "micro_accuracy": 0.3968253968253968,
+          "encoder_macro_accuracy": 0.35714285714285715,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.2571428571428571,
+            0.45714285714285713
+          ],
+          "per_encoder_accuracy": {
+            "speech": 0.7,
+            "proprio": 0.5,
+            "vision": 0.7,
+            "points": 0.1,
+            "depth": 0.1,
+            "mesh": 0.4,
+            "timeseries": 0.0
+          },
+          "per_encoder_count": {
+            "speech": 10,
+            "proprio": 10,
+            "vision": 10,
+            "points": 10,
+            "depth": 10,
+            "mesh": 10,
+            "timeseries": 3
+          },
+          "agrees_original_answer_fraction": 0.3968253968253968
+        },
+        "test_compositional/full_matched/T5": {
+          "questions": 56,
+          "episodes": 10,
+          "micro_accuracy": 0.5178571428571429,
+          "encoder_macro_accuracy": 0.625,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.4714285714285714,
+            0.675
+          ],
+          "per_encoder_accuracy": {
+            "vision": 0.4,
+            "force": 0.5,
+            "proprio": 0.7,
+            "tactile": 1.0,
+            "speech": 0.4,
+            "mesh": 0.6,
+            "flow": 1.0,
+            "points": 0.4
+          },
+          "per_encoder_count": {
+            "vision": 10,
+            "force": 4,
+            "proprio": 10,
+            "tactile": 1,
+            "speech": 10,
+            "mesh": 10,
+            "flow": 1,
+            "points": 10
+          },
+          "agrees_original_answer_fraction": 0.5178571428571429
+        },
+        "test_compositional/full_matched/T6": {
+          "questions": 65,
+          "episodes": 10,
+          "micro_accuracy": 0.47692307692307695,
+          "encoder_macro_accuracy": 0.5333333333333333,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.35,
+            0.6333333333333333
+          ],
+          "per_encoder_accuracy": {
+            "mesh": 0.6,
+            "speech": 0.5,
+            "points": 0.3,
+            "tactile": 0.5,
+            "proprio": 0.5,
+            "impact": 0.5,
+            "vision": 0.4,
+            "force": 0.5,
+            "flow": 1.0
+          },
+          "per_encoder_count": {
+            "mesh": 10,
+            "speech": 10,
+            "points": 10,
+            "tactile": 4,
+            "proprio": 10,
+            "impact": 2,
+            "vision": 10,
+            "force": 8,
+            "flow": 1
+          },
+          "agrees_original_answer_fraction": 0.47692307692307695
+        },
+        "test_compositional/full_matched/T8": {
+          "questions": 43,
+          "episodes": 8,
+          "micro_accuracy": 0.37209302325581395,
+          "encoder_macro_accuracy": 0.3333333333333333,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.20833333333333334,
+            0.4587499999999996
+          ],
+          "per_encoder_accuracy": {
+            "speech": 0.625,
+            "points": 0.25,
+            "mesh": 0.125,
+            "vision": 0.625,
+            "timeseries": 0.0,
+            "proprio": 0.375
+          },
+          "per_encoder_count": {
+            "speech": 8,
+            "points": 8,
+            "mesh": 8,
+            "vision": 8,
+            "timeseries": 3,
+            "proprio": 8
+          },
+          "agrees_original_answer_fraction": 0.37209302325581395
+        },
+        "test_iid/full_matched/all": {
+          "questions": 418,
+          "episodes": 61,
+          "micro_accuracy": 0.42822966507177035,
+          "encoder_macro_accuracy": 0.4695370203566925,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.3912090447310734,
+            0.5450936093875387
+          ],
+          "per_encoder_accuracy": {
+            "vision": 0.5081967213114754,
+            "speech": 0.4098360655737705,
+            "points": 0.3114754098360656,
+            "proprio": 0.5081967213114754,
+            "force": 0.6571428571428571,
+            "mesh": 0.39344262295081966,
+            "impact": 0.6923076923076923,
+            "depth": 0.15384615384615385,
+            "timeseries": 0.0,
+            "flow": 1.0,
+            "tactile": 0.5,
+            "cross_modal": 0.5
+          },
+          "per_encoder_count": {
+            "vision": 61,
+            "speech": 61,
+            "points": 61,
+            "proprio": 61,
+            "force": 35,
+            "mesh": 61,
+            "impact": 13,
+            "depth": 26,
+            "timeseries": 17,
+            "flow": 4,
+            "tactile": 16,
+            "cross_modal": 2
+          },
+          "agrees_original_answer_fraction": 0.42822966507177035
+        },
+        "test_iid/full_matched/T1": {
+          "questions": 30,
+          "episodes": 6,
+          "micro_accuracy": 0.6,
+          "encoder_macro_accuracy": 0.6,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.4325,
+            0.7333333333333334
+          ],
+          "per_encoder_accuracy": {
+            "vision": 0.8333333333333334,
+            "speech": 0.3333333333333333,
+            "points": 0.6666666666666666,
+            "mesh": 0.5,
+            "proprio": 0.6666666666666666
+          },
+          "per_encoder_count": {
+            "vision": 6,
+            "speech": 6,
+            "points": 6,
+            "mesh": 6,
+            "proprio": 6
+          },
+          "agrees_original_answer_fraction": 0.6
+        },
+        "test_iid/full_matched/T2": {
+          "questions": 83,
+          "episodes": 9,
+          "micro_accuracy": 0.3373493975903614,
+          "encoder_macro_accuracy": 0.40277777777777785,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.27170470943198216,
+            0.5
+          ],
+          "per_encoder_accuracy": {
+            "speech": 0.6666666666666666,
+            "points": 0.3333333333333333,
+            "proprio": 0.0,
+            "force": 0.1111111111111111,
+            "mesh": 0.1111111111111111,
+            "impact": 0.5,
+            "vision": 0.6666666666666666,
+            "depth": 0.1111111111111111,
+            "tactile": 0.8333333333333334,
+            "flow": 1.0,
+            "timeseries": 0.0,
+            "cross_modal": 0.5
+          },
+          "per_encoder_count": {
+            "speech": 9,
+            "points": 9,
+            "proprio": 9,
+            "force": 9,
+            "mesh": 9,
+            "impact": 6,
+            "vision": 9,
+            "depth": 9,
+            "tactile": 6,
+            "flow": 1,
+            "timeseries": 5,
+            "cross_modal": 2
+          },
+          "agrees_original_answer_fraction": 0.3373493975903614
+        },
+        "test_iid/full_matched/T3": {
+          "questions": 53,
+          "episodes": 8,
+          "micro_accuracy": 0.3584905660377358,
+          "encoder_macro_accuracy": 0.40625,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.25,
+            0.5
+          ],
+          "per_encoder_accuracy": {
+            "speech": 0.5,
+            "points": 0.375,
+            "vision": 0.5,
+            "mesh": 0.125,
+            "depth": 0.25,
+            "timeseries": 0.0,
+            "proprio": 0.5,
+            "flow": 1.0
+          },
+          "per_encoder_count": {
+            "speech": 8,
+            "points": 8,
+            "vision": 8,
+            "mesh": 8,
+            "depth": 8,
+            "timeseries": 4,
+            "proprio": 8,
+            "flow": 1
+          },
+          "agrees_original_answer_fraction": 0.3584905660377358
+        },
+        "test_iid/full_matched/T4": {
+          "questions": 58,
+          "episodes": 9,
+          "micro_accuracy": 0.3103448275862069,
+          "encoder_macro_accuracy": 0.28571428571428575,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.15873015873015875,
+            0.3968253968253968
+          ],
+          "per_encoder_accuracy": {
+            "mesh": 0.5555555555555556,
+            "vision": 0.6666666666666666,
+            "points": 0.1111111111111111,
+            "timeseries": 0.0,
+            "depth": 0.1111111111111111,
+            "proprio": 0.2222222222222222,
+            "speech": 0.3333333333333333
+          },
+          "per_encoder_count": {
+            "mesh": 9,
+            "vision": 9,
+            "points": 9,
+            "timeseries": 4,
+            "depth": 9,
+            "proprio": 9,
+            "speech": 9
+          },
+          "agrees_original_answer_fraction": 0.3103448275862069
+        },
+        "test_iid/full_matched/T5": {
+          "questions": 65,
+          "episodes": 10,
+          "micro_accuracy": 0.5076923076923077,
+          "encoder_macro_accuracy": 0.5898148148148148,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.44578125,
+            0.70375
+          ],
+          "per_encoder_accuracy": {
+            "vision": 0.2,
+            "points": 0.4,
+            "force": 0.875,
+            "speech": 0.2,
+            "mesh": 0.5,
+            "proprio": 0.8,
+            "tactile": 0.3333333333333333,
+            "impact": 1.0,
+            "flow": 1.0
+          },
+          "per_encoder_count": {
+            "vision": 10,
+            "points": 10,
+            "force": 8,
+            "speech": 10,
+            "mesh": 10,
+            "proprio": 10,
+            "tactile": 3,
+            "impact": 3,
+            "flow": 1
+          },
+          "agrees_original_answer_fraction": 0.5076923076923077
+        },
+        "test_iid/full_matched/T6": {
+          "questions": 80,
+          "episodes": 10,
+          "micro_accuracy": 0.525,
+          "encoder_macro_accuracy": 0.5521164021164021,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.4145572916666667,
+            0.6253549382716048
+          ],
+          "per_encoder_accuracy": {
+            "force": 0.8333333333333334,
+            "vision": 0.3,
+            "speech": 0.3,
+            "points": 0.2,
+            "flow": 1.0,
+            "mesh": 0.6,
+            "proprio": 0.7,
+            "tactile": 0.2857142857142857,
+            "impact": 0.75
+          },
+          "per_encoder_count": {
+            "force": 18,
+            "vision": 10,
+            "speech": 10,
+            "points": 10,
+            "flow": 1,
+            "mesh": 10,
+            "proprio": 10,
+            "tactile": 7,
+            "impact": 4
+          },
+          "agrees_original_answer_fraction": 0.525
+        },
+        "test_iid/full_matched/T8": {
+          "questions": 49,
+          "episodes": 9,
+          "micro_accuracy": 0.42857142857142855,
+          "encoder_macro_accuracy": 0.38888888888888884,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.2222222222222222,
+            0.5741666666666666
+          ],
+          "per_encoder_accuracy": {
+            "mesh": 0.3333333333333333,
+            "vision": 0.5555555555555556,
+            "timeseries": 0.0,
+            "proprio": 0.6666666666666666,
+            "points": 0.2222222222222222,
+            "speech": 0.5555555555555556
+          },
+          "per_encoder_count": {
+            "mesh": 9,
+            "vision": 9,
+            "timeseries": 4,
+            "proprio": 9,
+            "points": 9,
+            "speech": 9
+          },
+          "agrees_original_answer_fraction": 0.42857142857142855
+        },
+        "test_visual_ood/full_matched/all": {
+          "questions": 425,
+          "episodes": 66,
+          "micro_accuracy": 0.19058823529411764,
+          "encoder_macro_accuracy": 0.2082607686055962,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.13087645427489178,
+            0.28078089216020247
+          ],
+          "per_encoder_accuracy": {
+            "vision": 0.0,
+            "speech": 0.0,
+            "points": 0.24242424242424243,
+            "timeseries": 0.0,
+            "mesh": 0.25757575757575757,
+            "depth": 0.034482758620689655,
+            "proprio": 0.4090909090909091,
+            "force": 0.5555555555555556,
+            "tactile": 0.3333333333333333,
+            "flow": 0.16666666666666666,
+            "impact": 0.0,
+            "cross_modal": 0.5
+          },
+          "per_encoder_count": {
+            "vision": 66,
+            "speech": 66,
+            "points": 66,
+            "timeseries": 14,
+            "mesh": 66,
+            "depth": 29,
+            "proprio": 66,
+            "force": 27,
+            "tactile": 9,
+            "flow": 6,
+            "impact": 8,
+            "cross_modal": 2
+          },
+          "agrees_original_answer_fraction": 0.19058823529411764
+        },
+        "test_visual_ood/full_matched/T1": {
+          "questions": 40,
+          "episodes": 8,
+          "micro_accuracy": 0.15,
+          "encoder_macro_accuracy": 0.15,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.05,
+            0.275
+          ],
+          "per_encoder_accuracy": {
+            "vision": 0.0,
+            "speech": 0.0,
+            "points": 0.25,
+            "mesh": 0.25,
+            "proprio": 0.25
+          },
+          "per_encoder_count": {
+            "vision": 8,
+            "speech": 8,
+            "points": 8,
+            "mesh": 8,
+            "proprio": 8
+          },
+          "agrees_original_answer_fraction": 0.15
+        },
+        "test_visual_ood/full_matched/T2": {
+          "questions": 80,
+          "episodes": 10,
+          "micro_accuracy": 0.1875,
+          "encoder_macro_accuracy": 0.22738095238095238,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.07981818181818182,
+            0.32
+          ],
+          "per_encoder_accuracy": {
+            "speech": 0.0,
+            "timeseries": 0.0,
+            "mesh": 0.2,
+            "vision": 0.0,
+            "points": 0.4,
+            "proprio": 0.1,
+            "depth": 0.1,
+            "force": 0.42857142857142855,
+            "flow": 0.0,
+            "impact": 0.0,
+            "cross_modal": 0.5,
+            "tactile": 1.0
+          },
+          "per_encoder_count": {
+            "speech": 10,
+            "timeseries": 2,
+            "mesh": 10,
+            "vision": 10,
+            "points": 10,
+            "proprio": 10,
+            "depth": 10,
+            "force": 7,
+            "flow": 1,
+            "impact": 5,
+            "cross_modal": 2,
+            "tactile": 3
+          },
+          "agrees_original_answer_fraction": 0.1875
+        },
+        "test_visual_ood/full_matched/T3": {
+          "questions": 61,
+          "episodes": 9,
+          "micro_accuracy": 0.18032786885245902,
+          "encoder_macro_accuracy": 0.2638888888888889,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.12698412698412698,
+            0.3055555555555556
+          ],
+          "per_encoder_accuracy": {
+            "depth": 0.0,
+            "timeseries": 0.0,
+            "speech": 0.0,
+            "proprio": 0.6666666666666666,
+            "points": 0.1111111111111111,
+            "mesh": 0.3333333333333333,
+            "vision": 0.0,
+            "flow": 1.0
+          },
+          "per_encoder_count": {
+            "depth": 9,
+            "timeseries": 6,
+            "speech": 9,
+            "proprio": 9,
+            "points": 9,
+            "mesh": 9,
+            "vision": 9,
+            "flow": 1
+          },
+          "agrees_original_answer_fraction": 0.18032786885245902
+        },
+        "test_visual_ood/full_matched/T4": {
+          "questions": 62,
+          "episodes": 10,
+          "micro_accuracy": 0.16129032258064516,
+          "encoder_macro_accuracy": 0.14285714285714285,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.08333333333333333,
+            0.21428571428571427
+          ],
+          "per_encoder_accuracy": {
+            "proprio": 0.4,
+            "speech": 0.0,
+            "points": 0.5,
+            "vision": 0.0,
+            "mesh": 0.1,
+            "depth": 0.0,
+            "timeseries": 0.0
+          },
+          "per_encoder_count": {
+            "proprio": 10,
+            "speech": 10,
+            "points": 10,
+            "vision": 10,
+            "mesh": 10,
+            "depth": 10,
+            "timeseries": 2
+          },
+          "agrees_original_answer_fraction": 0.16129032258064516
+        },
+        "test_visual_ood/full_matched/T5": {
+          "questions": 65,
+          "episodes": 10,
+          "micro_accuracy": 0.24615384615384617,
+          "encoder_macro_accuracy": 0.2,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.11875000000000001,
+            0.2939413265306122
+          ],
+          "per_encoder_accuracy": {
+            "vision": 0.0,
+            "mesh": 0.4,
+            "speech": 0.0,
+            "flow": 0.0,
+            "proprio": 0.3,
+            "points": 0.2,
+            "tactile": 0.0,
+            "force": 0.7
+          },
+          "per_encoder_count": {
+            "vision": 10,
+            "mesh": 10,
+            "speech": 10,
+            "flow": 4,
+            "proprio": 10,
+            "points": 10,
+            "tactile": 1,
+            "force": 10
+          },
+          "agrees_original_answer_fraction": 0.24615384615384617
+        },
+        "test_visual_ood/full_matched/T6": {
+          "questions": 68,
+          "episodes": 10,
+          "micro_accuracy": 0.17647058823529413,
+          "encoder_macro_accuracy": 0.15000000000000002,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.1,
+            0.2
+          ],
+          "per_encoder_accuracy": {
+            "points": 0.1,
+            "vision": 0.0,
+            "force": 0.5,
+            "tactile": 0.0,
+            "mesh": 0.2,
+            "speech": 0.0,
+            "proprio": 0.4,
+            "impact": 0.0
+          },
+          "per_encoder_count": {
+            "points": 10,
+            "vision": 10,
+            "force": 10,
+            "tactile": 5,
+            "mesh": 10,
+            "speech": 10,
+            "proprio": 10,
+            "impact": 3
+          },
+          "agrees_original_answer_fraction": 0.17647058823529413
+        },
+        "test_visual_ood/full_matched/T8": {
+          "questions": 49,
+          "episodes": 9,
+          "micro_accuracy": 0.22448979591836735,
+          "encoder_macro_accuracy": 0.20370370370370372,
+          "encoder_macro_episode_bootstrap_ci95": [
+            0.12962962962962962,
+            0.25925925925925924
+          ],
+          "per_encoder_accuracy": {
+            "points": 0.1111111111111111,
+            "mesh": 0.3333333333333333,
+            "speech": 0.0,
+            "timeseries": 0.0,
+            "proprio": 0.7777777777777778,
+            "vision": 0.0
+          },
+          "per_encoder_count": {
+            "points": 9,
+            "mesh": 9,
+            "speech": 9,
+            "timeseries": 4,
+            "proprio": 9,
+            "vision": 9
+          },
+          "agrees_original_answer_fraction": 0.22448979591836735
+        }
+      }
     }
   ],
   "pending": []
