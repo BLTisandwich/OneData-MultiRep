@@ -1,123 +1,202 @@
-# MultiRep-OmniBench: Representation Matters More than Scale
+# MultiRep-OmniBench — reproduction guide
 
-KAIST AIC.30300 (Introduction to Large Language Models), Fall 2026, final project of Team 4:
-Hyeonseok Lee, Zhao Yichen, Rajabboev Lazizbek.
+KAIST AIC.30300 Fall 2026, Team 4 (Hyeonseok Lee, Zhao Yichen, Rajabboev Lazizbek).
 
-One robot episode can be seen through many representations: camera images, depth, point clouds, a spoken instruction,
-robot state, contact signals. We built **OmniBench**, a simulated manipulation benchmark that records all of them for every
-episode, and use it to ask two questions about feeding non-text data to a language model:
+This repository contains the code that produces every number, figure and demo video of our presentation, and the
+commands to run it. It covers:
 
-- **Limited Track** — under a fixed trainable-parameter budget (2M) and a frozen LLM, does one encoder for one
-  representation suffice, or do several small encoders fused together do better? Can a router run only the encoders a
-  question needs?
-- **Standard Track** (called *Regular Track* in the video) — with the representations fixed (13 shared encoder branches),
-  how much does the LLM backbone matter, for understanding (QA) and for acting (end-effector prediction, closed-loop
-  execution)?
+- **OmniBench data**: 800 simulated robot episodes, aligned to 678 that both tracks use.
+- **Limited Track**: frame QA with a frozen Qwen2.5-0.5B and 2M-parameter multi-representation adaptors, plus a router.
+- **Standard Track** (*Regular Track* in the video): five LLM backbones over 13 shared encoder branches. It covers
+  episode QA, end-effector (EE) prediction and assisted execution.
 
-Both tracks use the same 678 aligned episodes and the same splits.
+## Repository layout
 
-## Repository
-
-| folder | contents |
+| path | what it is |
 |---|---|
-| [`data_generation/`](data_generation/) | the two Colab notebooks that generated the 800 episodes (PyBullet, Franka Panda), dataset design document |
-| [`standard_track/`](standard_track/) | `omnibench` package: alignment, caches, episode QA, 13 encoder branches + LoRA backbones, EE head, assisted execution; configs, docs, measured results |
-| [`limited_track/`](limited_track/) | frame-QA cache builder, budget-matched multi-representation adaptor + router (`multirep_robot.ipynb`), demo, measured results, demo videos |
-| [`scripts/`](scripts/) | one-command steps to reproduce everything on a machine with one CUDA GPU (Slurm wrapper optional) |
+| `data_generation/` | Colab notebooks that generate the raw episodes (two shards of 400), dataset design document |
+| `standard_track/` | `omnibench` Python package: alignment, caches, QA generation, training, evaluation, execution; `configs/`, `docs/`, measured `results/` |
+| `limited_track/` | `omnibench_cache.ipynb` (frame cache), `multirep_robot.ipynb` (adaptors, router), `scripts/` (headless runners, demo), measured `results/`, `videos/` |
+| `scripts/` | one shell script per step below; `env.sh` holds the shared settings; `slurm/run.sbatch` is an optional cluster wrapper |
 
-Earlier prototypes and exploratory notebooks are kept on the `archive` branch.
+The `archive` branch keeps earlier prototypes that are not needed for reproduction.
 
-## Results
+## 1. Requirements
 
-All numbers are single-seed and come from the JSON files in `limited_track/results/` and `standard_track/results/`.
+- Linux with one CUDA GPU. The reported runs used an A100 40 GB; a 24 GB GPU works with smaller micro batches (see §4).
+- Python 3.11, `git`, `curl`, `tar`, about 60 GB of free disk.
+- Hugging Face access to the base models. The Llama models are gated: accept their license, then `huggingface-cli login`.
+  Only the Standard Track runs with Llama need this.
 
-**Limited Track** — frame QA (6 question types, answer-balanced), frozen Qwen2.5-0.5B-Instruct, 2M trainable parameters
-per setting. Exact-match accuracy per test split:
-
-| setting | IID | compositional | visual OOD |
-|---|---|---|---|
-| blind (question only) | .30 | .28 | .24 |
-| view only | .27 | .26 | .21 |
-| speech only | .61 | .63 | .42 |
-| proprio only | .72 | .48 | .61 |
-| point only | .85 | .65 | .54 |
-| view only (v2 encoder) | .90 | .57 | .24 |
-| fusion: MLP | .98 | .82 | .74 |
-| fusion: Q-Former | .98 | .78 | .76 |
-| fusion: Q-Former, per-representation queries | **.99** | **.83** | **.76** |
-| fusion: + relational fusion | .98 | .78 | .74 |
-
-A router that reads only the question keeps the accuracy of the fused model (.987 vs .988, test IID) while running 27% of
-the encoder parameters (1.5 representations per question, λ\* = 0.3 chosen on validation). Full tables:
-[`limited_track/results/tables.md`](limited_track/results/tables.md).
-
-**Standard Track** — 13 shared encoder branches, LoRA rank 16. Assisted execution over 209 held-out scenarios, and
-QA-only accuracy (encoder-category macro) on 418 / 420 / 425 questions:
-
-| backbone | execution track | execution (IID / comp. / visual OOD) | QA IID | QA comp. | QA visual OOD |
-|---|---|---|---|---|---|
-| Qwen2.5-0.5B-Instruct | Joint-to-Action | 126/209 (88.4 / 55.7 / 37.1%) | 63.1 | 55.2 | 44.0 |
-| Llama-3.2-1B-Instruct | Joint-to-Action | 105/209 (82.6 / 48.6 / 20.0%) | 70.9 | 56.3 | 35.7 |
-| Qwen3.5-2B | Joint-to-Action | 130/209 (98.6 / 55.7 / 32.9%) | 67.7 | 58.4 | 53.7 |
-| Llama-3.2-3B-Instruct | Action-only | 112/209 (95.7 / 52.9 / 12.9%) | 71.2 | 57.8 | 20.5 |
-| Qwen3.5-4B | Joint-to-Action | 132/209 (97.1 / 55.7 / 37.1%) | 66.6 | 61.4 | 49.4 |
-
-Llama models score highest on in-distribution QA but lowest under the visual shift; placement tasks and geometry /
-time-series questions stay low for every backbone. The configurations share a recipe but differ in early stopping and
-initialization history, so this is a descriptive comparison, not a controlled ranking. Qwen3.5's native vision tower is
-not used: every backbone receives the same sensor tokens. Details: [`standard_track/docs/RESULTS.md`](standard_track/docs/RESULTS.md).
-
-## Reproduce
-
-Requirements: Linux, Python 3.11, one CUDA GPU (results were produced on an A100 40 GB; 24 GB works with smaller micro
-batches), ~60 GB of disk, Hugging Face access to the base models (the Llama models are gated: `huggingface-cli login`).
+## 2. Setup
 
 ```bash
-bash scripts/setup_envs.sh                     # .venv-standard (transformers 5.3) and .venv-limited (transformers 4.57)
-export DATA_ROOT=/path/to/omnibench_data       # data, caches and all outputs go here
-
-# 1. data: the 800 raw episodes (or regenerate them with data_generation/)
-LEE_TAR=<url|Drive id|.tar> LAZIZBEK_TAR=<url|Drive id|.tar> bash scripts/get_data.sh
-# 2. alignment (800 -> 678 episodes), encoders and caches for the Standard Track
-bash scripts/standard_prepare.sh               # MODEL=llama32_1b|qwen35_2b|llama32_3b|qwen35_4b for other backbones
-# 3. Limited Track
-bash scripts/limited_cache.sh                  # frame cache from the aligned episodes (CPU)
-bash scripts/limited_sweep.sh                  # 21 budget-matched settings + router
-bash scripts/limited_demo.sh                   # real-time QA demo videos
-# 4. Standard Track (one backbone; QA-only, Action-only and Joint-to-Action)
-bash scripts/standard_run.sh                   # or: bash scripts/standard_run.sh qa
+git clone <this repository> && cd OneData-MultiRep
+bash scripts/setup_envs.sh            # creates .venv-standard and .venv-limited
+export DATA_ROOT=/path/to/omnibench_data
 ```
 
-`SMOKE=1` in front of any step runs a minimal version of every code path (minutes instead of hours). On a cluster, wrap a
-step with `sbatch scripts/slurm/run.sbatch scripts/<step>.sh`. For a 24 GB GPU set `MICRO_QA=8 MICRO_EE=16` before
-`standard_prepare.sh`; global batch sizes, and therefore the optimisation, stay the same.
+The two tracks pin different `transformers` versions (5.3 and 4.57), so they use separate environments. The scripts pick
+them up automatically. To use other interpreters, set `PY_STANDARD` / `PY_LIMITED`. Every output goes under `DATA_ROOT`;
+the repository itself is not written to, except the generated config `standard_track/configs/run_<model>.yaml`
+(git-ignored).
 
-| step | time on one A100 40 GB |
+## 3. Quick check of the training code
+
+`SMOKE=1` shortens only the training and evaluation steps: a few updates on a subset, written to separate `*_smoke`
+folders. The data steps (4.1, 4.2 and the first command of 4.3) always run in full. Prepare the data first, then check
+every training path in minutes before starting runs that take hours:
+
+```bash
+bash scripts/get_data.sh && bash scripts/standard_prepare.sh && bash scripts/limited_cache.sh   # steps 4.1-4.3 (data)
+SMOKE=1 bash scripts/standard_prepare.sh      # only adds the smoke config; existing data is reused
+SMOKE=1 bash scripts/limited_sweep.sh         # 512 examples, 1 epoch, all 21 settings + router
+SMOKE=1 bash scripts/limited_demo.sh
+SMOKE=1 bash scripts/standard_run.sh qa       # 10 updates, then the QA evaluation
+```
+
+## 4. Full reproduction
+
+Run the steps in this order. `scripts/run_all.sh` runs all of them in one go.
+
+### 4.1 Raw episodes
+
+```bash
+LEE_TAR=<url | Google Drive file id | local .tar> LAZIZBEK_TAR=<...> bash scripts/get_data.sh
+```
+
+- **Output:** `$DATA_ROOT/raw/{Lee,Lazizbek}/episodes/T?_00??/` (400 + 400 episode folders, about 6 GB).
+- **Alternative:** regenerate the episodes instead of downloading them. Run the two notebooks in `data_generation/` on
+  Colab, then pack each shard into a tar with `data_generation/drive_to_tar.ipynb`.
+
+### 4.2 Alignment and Standard Track data
+
+```bash
+bash scripts/standard_prepare.sh
+```
+
+- **What it does:**
+  1. writes `standard_track/configs/run_qwen25_05b.yaml`;
+  2. downloads the base model and the frozen encoders (ResNet18, Whisper-tiny);
+  3. replays every episode to align it;
+  4. builds the sensor caches and the episode QA.
+- **Output:** `$DATA_ROOT/aligned/episodes/` (678 episodes), `pkg_cache/`, `pkg_static/`, `pkg_qa/`, `assets/`.
+- **Time:** CPU-bound; the number of parallel workers is set by `WORKERS` (default 8).
+- **Expected warning:** `dataset check` reports 4,449 QA items instead of the frozen snapshot's 4,469. QA regenerated
+  from the raw shards differs by 20 items; episode membership is still checked exactly.
+- **Options:**
+  - `MODEL=llama32_1b|qwen35_2b|llama32_3b|qwen35_4b` prepares another backbone.
+  - `MICRO_QA=8 MICRO_EE=16` sets micro batches for a 24 GB GPU. Global batches stay at QA 128 / EE 256, so the
+    optimisation does not change.
+
+The Limited Track also starts from `$DATA_ROOT/aligned`, so run this step first even if you only need the Limited
+Track.
+
+### 4.3 Limited Track
+
+```bash
+bash scripts/limited_cache.sh     # CPU, 1.4 min with 32 cores
+bash scripts/limited_sweep.sh     # GPU, 1 h 46 min on one A100
+bash scripts/limited_demo.sh      # GPU, about 4 min per test split
+```
+
+| step | output | holds |
+|---|---|---|
+| `limited_cache.sh` | `$DATA_ROOT/omni_v1_cache_aligned.pkl` (1.9 GB) | 7,200 train / 900 val / 900 per test split frame questions |
+| `limited_sweep.sh` | `$DATA_ROOT/results/limited_track/results_omni_v1/*.json` | one file per setting (21 settings, 2M trainable parameters each) |
+| | `$DATA_ROOT/results/limited_track/stages_robot.json` | router: subset scores, λ sweep, selected λ |
+| | `$DATA_ROOT/results/limited_track/ckpt_robot/` | adaptor checkpoints |
+| `limited_demo.sh` | `$DATA_ROOT/results/limited_track/demo_<split>/*.mp4` and a summary JSON | real-time QA demo videos |
+
+To rebuild the tables from your run, copy the setting JSONs to `limited_track/results/runs/` and `stages_robot.json` to
+`limited_track/results/router_stages.json`. Then run `python limited_track/make_tables.py`, which writes
+`limited_track/results/tables.md`.
+
+### 4.4 Standard Track
+
+```bash
+bash scripts/standard_run.sh                  # QA-only, Action-only and Joint-to-Action, one after another
+bash scripts/standard_run.sh qa               # or a single track: qa | action | joint_action
+```
+
+- **Output:** `$DATA_ROOT/results/standard_track/<experiment>/` holds checkpoints, validation logs and metrics JSON
+  (QA, offline EE, execution). Execution rollouts are under `.../rollouts/<episode>/`, each with `evaluation.json`
+  and `model_execution.mp4`.
+- **Time on one A100**, Qwen2.5-0.5B with micro batches 32 / 64:
+
+  | QA-only | Action-only | Joint-to-Action |
+  |---|---|---|
+  | 1 h 37 min | 3 h 44 min | 5 h 03 min |
+
+  These times include the full evaluation (209 execution scenarios per action track).
+
+**Other backbones:** prepare (4.2) and run with the same `MODEL=`, e.g.
+`MODEL=qwen35_2b bash scripts/standard_prepare.sh && MODEL=qwen35_2b bash scripts/standard_run.sh`.
+
+**The exact 1B and 4B recipes:** these were run on 16 devices and use their own configs:
+
+```bash
+STD_CONFIG=$PWD/standard_track/configs/llama32_1b_complete.yaml DEVICES=16 bash scripts/standard_run.sh
+```
+
+Set the data paths in that config first: they are relative to `standard_track/`. See
+`standard_track/docs/LLAMA1B.md` and `standard_track/docs/TRAINING.md`.
+
+## 5. Check your run against the reported numbers
+
+All runs are single-seed. Expect small differences on another GPU or with another library build.
+
+| reported in the presentation | your run | reference file in this repository |
+|---|---|---|
+| Limited Track: accuracy per setting and split | `results_omni_v1/*.json` | `limited_track/results/runs/*.json`, `limited_track/results/tables.md` |
+| Limited Track: router, .987 at 27% encoder cost (λ\* = 0.3) | `stages_robot.json` | `limited_track/results/router_stages.json` |
+| Limited Track: demo accuracy per episode | `demo_<split>/` summary JSON | `limited_track/results/demo_summary*.json`, `limited_track/videos/` |
+| Standard Track, Qwen2.5-0.5B: QA, EE, execution | `results/standard_track/...` metrics JSON | `standard_track/results/qwen25_05b_teammate.json` |
+| Standard Track, other backbones | same, with `MODEL=` | `standard_track/results/selected_results.json`, `llama32_1b_completed.json`, `qwen35_4b_joint_action.json` |
+
+How each metric is computed: `standard_track/docs/EVALUATION.md` (QA macro accuracy, EE error, execution success) and
+`limited_track/README.md` (frame questions, router).
+
+## 6. Settings reference
+
+| variable | default | used by |
+|---|---|---|
+| `DATA_ROOT` | required | all steps |
+| `SMOKE` | unset | `limited_sweep.sh`, `limited_demo.sh`, `standard_run.sh`: minimal run (`standard_prepare.sh`: writes the smoke config) |
+| `MODEL` | `qwen25_05b` | `standard_prepare.sh`, `standard_run.sh` |
+| `STD_CONFIG` | `standard_track/configs/run_<MODEL>.yaml` | `standard_prepare.sh`, `standard_run.sh` |
+| `MICRO_QA`, `MICRO_EE` | 32, 64 | `standard_prepare.sh` (micro batches written into the config) |
+| `DEVICES` | 1 | `standard_run.sh` |
+| `WORKERS` | 8 | `standard_prepare.sh` |
+| `SPLITS` | the three test splits | `limited_demo.sh` |
+| `LEE_TAR`, `LAZIZBEK_TAR` | required by `get_data.sh` | `get_data.sh` |
+| `PY_STANDARD`, `PY_LIMITED` | the two venvs | all steps |
+
+Training hyperparameters live in the configs: `standard_track/configs/teammate_qwen25_05b.yaml` (the source of
+`run_*.yaml`) and the `CFG` cell of `limited_track/multirep_robot.ipynb`.
+
+**On a Slurm cluster:** wrap any step, e.g.
+`DATA_ROOT=... sbatch --partition=<p> scripts/slurm/run.sbatch scripts/limited_sweep.sh`. The job inherits your
+environment variables.
+
+## 7. Environment used for the reported results
+
+| resource | used for |
 |---|---|
-| alignment + Standard Track caches | CPU-bound, scales with `WORKERS` |
-| Limited Track cache (CPU) | 1.4 min with 32 cores |
-| Limited Track sweep (21 settings) + router | 1 h 46 min |
-| Limited Track demo | about 4 min per split (7 episodes × 6 models) |
-| Standard Track, Qwen2.5-0.5B: QA-only / Action-only / Joint-to-Action | 1 h 37 min / 3 h 44 min / 5 h 03 min |
+| Google Colab (CPU runtime), Google Drive | episode generation and transfer |
+| GIST GPU cluster: 1 × NVIDIA A100-SXM4-40GB per job, Slurm + Singularity; Python 3.11.13, PyTorch 2.8.0+cu128, Transformers 4.57.3 (Limited) / 5.3.0 (Standard), PEFT 0.18.1 | Limited Track (all steps); Standard Track Qwen2.5-0.5B (alignment, all three tracks); about 13 GPU-hours |
+| Ascend NPU cluster (16 devices for the Llama-3.2-1B and Qwen3.5-4B recipes); PyTorch 2.7.1, Transformers 5.3.0, PEFT 0.18.1 | Standard Track Llama-3.2-1B, Qwen3.5-2B, Llama-3.2-3B, Qwen3.5-4B |
+| Hugging Face Hub | **base models:** Qwen/Qwen2.5-0.5B-Instruct, meta-llama/Llama-3.2-1B-Instruct, Qwen/Qwen3.5-2B, meta-llama/Llama-3.2-3B-Instruct, Qwen/Qwen3.5-4B. **Frozen encoders:** ResNet18 (torchvision, ImageNet), openai/whisper-tiny. **Our trained weights:** `lhs0520/onedata-omnibench-qwen05b` (21 Limited Track adaptors, Standard Track Qwen2.5-0.5B checkpoints) |
+| Offline software | PyBullet 3.2.7 (simulation), eSpeak NG (spoken instructions), ffmpeg via imageio-ffmpeg (videos) |
 
-## Compute, models and services
+We used no paid APIs and no experiment-tracking service.
 
-| item | used for |
-|---|---|
-| Google Colab (CPU runtime) + Google Drive | episode generation (two shards of 400) and transfer |
-| GIST GPU cluster, 1 × NVIDIA A100-SXM4-40GB per job (Slurm, Singularity; Python 3.11.13, PyTorch 2.8.0+cu128) | Limited Track (cache, sweep, router, demo); Standard Track Qwen2.5-0.5B (alignment, all three tracks); about 13 GPU-hours |
-| Ascend NPU cluster (16 devices for the Llama-3.2-1B and Qwen3.5-4B recipes; PyTorch 2.7.1, Transformers 5.3.0, PEFT 0.18.1) | Standard Track Llama-3.2-1B, Qwen3.5-2B, Llama-3.2-3B, Qwen3.5-4B |
-| Hugging Face Hub | base models: Qwen/Qwen2.5-0.5B-Instruct, meta-llama/Llama-3.2-1B-Instruct, Qwen/Qwen3.5-2B, meta-llama/Llama-3.2-3B-Instruct, Qwen/Qwen3.5-4B; frozen encoders: torchvision ResNet18 (ImageNet), openai/whisper-tiny; our weights: `lhs0520/onedata-omnibench-qwen05b` (21 Limited Track adaptors + Standard Track Qwen2.5-0.5B checkpoints) |
-| offline tools | PyBullet 3.2.7 (simulation), eSpeak NG (spoken instructions) |
+## 8. Troubleshooting
 
-No paid APIs and no experiment-tracking service were used. Configurations: `standard_track/configs/` (the 0.5B run is
-`teammate_qwen25_05b_a100.yaml`; the 1B and 4B recipes are `llama32_1b_complete.yaml`, `qwen35_4b_complete.yaml`) and the
-`CFG` cell of `limited_track/multirep_robot.ipynb` (15 epochs, batch 64, AdamW 5e-4 with a one-cycle schedule, 2M core
-budget, seed 0).
-
-## Limitations
-
-- One seed per setting. Standard Track backbones differ in family, size and training history at the same time.
-- Simulation only, with assisted grasping; tactile and impact-audio signals are simulator proxies; speech is synthesized.
-- Frame questions are templated; in-distribution accuracy saturates. Visual-OOD colors never appear in training, so
-  color questions there are unanswerable by construction.
+- **`pip` builds pybullet from source (slow):** install a prebuilt wheel first with
+  `pip install --only-binary :all: pybullet`, or use conda-forge.
+- **Out of GPU memory in the Standard Track:** lower `MICRO_QA` / `MICRO_EE`, then rerun `standard_prepare.sh`. It
+  rewrites the config; aligned episodes and caches that already exist are skipped (only the QA files are rebuilt).
+- **A Llama model fails to download:** your Hugging Face account has not accepted the Llama 3.2 license, or you are not
+  logged in.
+- **`limited_cache.sh` cannot find episodes:** it reads `$DATA_ROOT/aligned`, which `standard_prepare.sh` writes.

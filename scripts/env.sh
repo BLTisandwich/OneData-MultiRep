@@ -11,7 +11,7 @@ PY_LIMITED="${PY_LIMITED:-$REPO/.venv-limited/bin/python}"      # Limited Track:
 [ -x "$PY_STANDARD" ] || PY_STANDARD=python
 [ -x "$PY_LIMITED" ] || PY_LIMITED=python
 export PYTHONUNBUFFERED=1 MPLBACKEND=Agg PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-STD_CONFIG="$REPO/standard_track/configs/run_${MODEL:-qwen25_05b}${SMOKE:+_smoke}.yaml"
+STD_CONFIG="${STD_CONFIG:-$REPO/standard_track/configs/run_${MODEL:-qwen25_05b}${SMOKE:+_smoke}.yaml}"
 LIMITED_CACHE="$DATA_ROOT/omni_v1_cache_aligned.pkl"
 LIMITED_WORK="$DATA_ROOT/results/limited_track${SMOKE:+_smoke}"
 log() { echo "[$(date '+%F %T')] $*"; }
