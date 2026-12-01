@@ -76,7 +76,7 @@ models of the same sweep.
 
 | item | value |
 |---|---|
-| hardware | GIST GPU cluster, 1 x NVIDIA A100-SXM4-40GB per job (Slurm), 8–32 CPU cores |
+| hardware | GPU cluster, 1 x NVIDIA A100-SXM4-40GB per job (Slurm), 8–32 CPU cores |
 | software | Singularity container: Python 3.11.13, PyTorch 2.8.0+cu128, Transformers 4.57.3; pybullet 3.2.7, imageio-ffmpeg 0.8.1 |
 | LLM | Qwen/Qwen2.5-0.5B-Instruct from Hugging Face, frozen fp32 weights, fp16 autocast |
 | adaptor training | 15 epochs, batch 64, AdamW lr 5e-4, wd 0.01, grad clip 1.0, balance recipe (modality dropout, auxiliary heads, OGM damping, per-encoder lr); seed 0 |

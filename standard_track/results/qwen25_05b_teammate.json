@@ -5,7 +5,7 @@
  "config": "configs/teammate_qwen25_05b_a100.yaml",
  "scope": "Teammate run of the three public tracks with the teammate recipe. Separate checkpoints per track; not a matched-budget model-size comparison with the other profiles.",
  "hardware": {
-  "accelerator": "1 x NVIDIA A100-SXM4-40GB per track (Slurm job, GIST cluster)",
+  "accelerator": "1 x NVIDIA A100-SXM4-40GB per track (Slurm job)",
   "dtype": "bfloat16",
   "software": "Singularity container: Python 3.11.13, PyTorch 2.8.0+cu128; Transformers 5.3.0, PEFT 0.18.1, pybullet 3.2.7"
  },
