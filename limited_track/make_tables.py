@@ -1,5 +1,5 @@
 """Build results/tables.md from the run JSONs in results/ (no numbers are typed by hand).
-python omnibench_multirep/make_tables.py"""
+python limited_track/make_tables.py"""
 import glob, json, os
 from itertools import combinations
 

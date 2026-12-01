@@ -6,7 +6,7 @@ Inputs are built exactly as in training: the frame functions of omnibench_cache.
 itself. The model, its checkpoints and the router come from a finished multirep_robot run (--workdir: the sweep's
 working directory, the same CFG overrides as that run). --dry: no model (answers = ground truth), to test the rendering.
 
-python omnibench_multirep/server/omni_demo.py --workdir <sweep workdir> --cache <omni_v1 cache .pkl> --episodes-root <dir with episodes/>
+python limited_track/scripts/omni_demo.py --workdir <sweep workdir> --cache <omni_v1 cache .pkl> --episodes-root <dir with episodes/>
        [--episodes T1_0070,T2_0071 | --per-task 1] [--split test_iid] [--every 1] [--run-set full --epochs N] [--dry]"""
 import argparse, ast, json, os, subprocess, sys, time, zlib
 import numpy as np

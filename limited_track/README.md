@@ -5,9 +5,10 @@ encoder suffice, or do several small encoders fused into the soft tokens of a fr
 pick, per question, only the representations it needs?
 
 This folder holds the code that ran it on the OmniBench episodes, the measured results and the figures. The adaptor
-itself is `multirep_robot.ipynb` (repository root, `data="omni_v1"`); the cache builder is `omnibench_cache.ipynb`.
+itself is `multirep_robot.ipynb` (run with `data="omni_v1"`); the cache builder is `omnibench_cache.ipynb`. The commands
+that reproduce everything on one GPU are in `../scripts/` (see the repository README).
 
-| | this folder (`multirep_robot.ipynb`) | `ppl/` package |
+| | Limited Track (this folder) | Standard Track (`../standard_track/`) |
 |---|---|---|
 | LLM | Qwen2.5-0.5B-Instruct, **frozen** | LoRA rank 16 |
 | inputs | view (3 cameras), point cloud, proprio, speech (+ tactile, impact proxies) | 13 branches |
@@ -31,7 +32,7 @@ The question sets differ, so accuracies are not comparable across the two column
    attention, view encoder v2, asymmetric budget), plain training, and 6-representation models with the proxies.
 4. **Router** (same notebook, section 9). It reads the question only and picks a subset of the best fusion model's
    encoders; trained on val, evaluated on test.
-5. **Real-time QA demo** (`server/omni_demo.py`). The routed fusion model and the single-representation and blind models
+5. **Real-time QA demo** (`scripts/omni_demo.py`). The routed fusion model and the single-representation and blind models
    answer the six questions at every frame of held-out episodes by free greedy generation, with mp4 output.
 
 | question | answer | needs |
@@ -69,32 +70,34 @@ held-out episode per task for each test split (`test_iid`, `test_compositional`,
 the routed fusion model's answer to the six questions and, below it, the answers of the blind and single-representation
 models of the same sweep.
 
-**Weights**: the 21 adaptors (and the `ppl/` Qwen2.5-0.5B track weights) are on the Hugging Face Hub, repository
-`lhs0520/onedata-omnibench-qwen05b` (private until submission).
+**Weights**: the 21 adaptors (and the Standard Track Qwen2.5-0.5B weights) are on the Hugging Face Hub, repository
+`lhs0520/onedata-omnibench-qwen05b`.
 
 ## Compute and reproducibility
 
 | item | value |
 |---|---|
-| hardware | GIST cluster node `hpc-pr-a-pod12`, 1 x NVIDIA A100-SXM4-40GB per job (Slurm), 8–32 CPU cores |
+| hardware | GIST GPU cluster, 1 x NVIDIA A100-SXM4-40GB per job (Slurm), 8–32 CPU cores |
 | software | Singularity container: Python 3.11.13, PyTorch 2.8.0+cu128, Transformers 4.57.3; pybullet 3.2.7, imageio-ffmpeg 0.8.1 |
 | LLM | Qwen/Qwen2.5-0.5B-Instruct from Hugging Face, frozen fp32 weights, fp16 autocast |
 | adaptor training | 15 epochs, batch 64, AdamW lr 5e-4, wd 0.01, grad clip 1.0, balance recipe (modality dropout, auxiliary heads, OGM damping, per-encoder lr); seed 0 |
 | wall clock | cache 1.4 min (CPU, 32 cores); sweep 106 min for 21 settings (~5 min each) + router; demo 4 min (7 episodes x 6 models); Lee-shard pilot 26 min |
 | external services | Google Drive (episode transfer), Hugging Face Hub (model download); no paid API |
 
-Reproduce on the same cluster (paths in `server/env.sh`):
+Reproduce on any machine with one CUDA GPU (from the repository root; `DATA_ROOT` holds data and outputs):
 
 ```bash
-sbatch server/jobs/prepare.sbatch                     # package: align / cache / static / QA (aligned episodes)
-sbatch server/jobs/omnicache.sbatch                   # our frame cache from the aligned episodes
-sbatch server/jobs/multirep.sbatch <cache.pkl> aligned --run-set full
-sbatch --gres=gpu:1 server/jobs/demo.sbatch <sweep dir> <cache.pkl> <aligned dir> --run-set full --per-task 1
-python omnibench_multirep/make_tables.py              # results/tables.md from the JSON files
+export DATA_ROOT=/path/to/omnibench_data
+bash scripts/standard_prepare.sh     # aligns the 800 raw episodes -> 678 aligned (shared with the Standard Track)
+bash scripts/limited_cache.sh        # frame cache from the aligned episodes (CPU)
+bash scripts/limited_sweep.sh        # 21 settings + router  (SMOKE=1 for a quick check of every code path)
+bash scripts/limited_demo.sh         # real-time QA demo videos for the three test splits
+python limited_track/make_tables.py  # results/tables.md from the JSON files in results/
 ```
 
-On Colab: build the cache with `omnibench_cache.ipynb`, then run `multirep_robot.ipynb` with `data="omni_v1"` and
-`omni_cache` pointing to it.
+The sweep writes one JSON per setting to `$DATA_ROOT/results/limited_track/results_omni_v1/`; copy them to `results/runs/`
+(and `stages_robot.json` to `results/router_stages.json`) to rebuild the tables. On Colab: build the cache with
+`omnibench_cache.ipynb`, then run `multirep_robot.ipynb` with `data="omni_v1"` and `omni_cache` pointing to it.
 
 ## Limitations
 
@@ -113,7 +116,7 @@ On Colab: build the cache with `omnibench_cache.ipynb`, then run `multirep_robot
 - `results/router_choices.md`: which subset the router picks per question.
 - `videos/<split>/`: real-time QA demo videos, one held-out episode per task.
 - `results/cache_summary.json`: cache statistics and shortcut baselines of the frame questions.
-- `server/`: Slurm / Singularity jobs and the headless runners used on the cluster (`omni_demo.py`: demo videos;
-  `hf_upload.py` + `hf_model_card.md`: weights upload); `server/drive_to_tar.ipynb` packs the Drive shards into one tar
-  per owner.
+- `scripts/`: headless runners (`run_notebook.py`: the cache notebook; `run_multirep.py`: the sweep notebook with CFG
+  overrides; `omni_demo.py`: demo videos; `hf_upload.py` + `hf_model_card.md`: weights upload).
+- `requirements.txt`: Python packages of this track (`bash scripts/setup_envs.sh limited` from the repository root).
 - `make_tables.py`: builds `results/tables.md`.

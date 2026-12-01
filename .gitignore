@@ -1,0 +1,11 @@
+# local environments and generated configs (they contain machine-specific paths)
+.venv-standard/
+.venv-limited/
+standard_track/configs/run_*.yaml
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# run outputs (keep them under DATA_ROOT, not in the repository)
+*.pkl
+*.pt
+omnibench-*.out

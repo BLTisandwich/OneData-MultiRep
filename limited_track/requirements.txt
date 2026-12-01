@@ -1,0 +1,18 @@
+# Limited Track (multirep_robot.ipynb, omnibench_cache.ipynb, scripts/). Versions of the reported run, Python 3.11.13.
+torch==2.8.0
+transformers==4.57.3
+accelerate
+huggingface_hub
+numpy
+scipy
+pandas
+scikit-learn
+matplotlib
+Pillow
+tqdm
+ipython
+gdown
+# imported by the notebook's simulator cells (only the robot_v1 data path runs them)
+pybullet
+# mp4 writer for the real-time QA demo
+imageio-ffmpeg

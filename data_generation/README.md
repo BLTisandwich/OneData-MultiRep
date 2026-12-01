@@ -2,7 +2,26 @@
 
 **Omni-modal understanding and end-effector prediction with compact language models**
 
-> **Project status:** experimental design and data-generation pipeline. The planned 800-episode dataset and model comparison are **not reported as completed experiments** here. This document distinguishes implemented generator behavior from proposed training and evaluation.
+> **Status:** this is the dataset design document written before the experiments. The dataset was generated as
+> described below: 800 episodes from the two shard notebooks in this folder; 678 passed alignment and are used by both
+> tracks (train 418 / val 66 / test IID 61, compositional 67, visual OOD 66). Results: [../README.md](../README.md).
+
+## How to generate the episodes
+
+| notebook | tasks | episodes | output |
+|---|---|---|---|
+| [`OneData_OmniBench_Lee_400_GDrive.ipynb`](OneData_OmniBench_Lee_400_GDrive.ipynb) | T1, T3, T5, T8 | 400 | `<Drive>/Lee/episodes/<T?_00xx>/` |
+| [`OneData_OmniBench_Lazizbek_400_GDrive.ipynb`](OneData_OmniBench_Lazizbek_400_GDrive.ipynb) | T2, T4, T6, T7 | 400 | `<Drive>/Lazizbek/episodes/<T?_00xx>/` |
+
+Run each notebook top to bottom on Google Colab (CPU runtime is enough: PyBullet DIRECT, offline espeak-ng TTS). The
+install cell takes about a minute; generation resumes from completed episodes (`_COMPLETE.json`), so a disconnected
+session can be restarted. [`drive_to_tar.ipynb`](drive_to_tar.ipynb) packs each shard into one tar for transfer; the
+tars unpack to `$DATA_ROOT/raw/{Lee,Lazizbek}/episodes`, which is what `scripts/get_data.sh` expects.
+
+Each episode folder holds: `multiview_rgb_depth_seg_flow.npz` (3 cameras, 96 frames, 192 x 144), `pointcloud_world.npz`,
+`robot_object_state.npz`, `actions.npz`, `physics_240hz.npz`, `tactile_proxy.npz`, `impact_audio_SYNTHETIC.wav`,
+`spoken_instruction.wav`, the target mesh (`.obj`), `task.json`, `events.json`, `qa.jsonl`, `scene_and_replay.json`,
+`validation.json` and `expert_preview.mp4`.
 
 ## 1. Motivation and research questions
 
@@ -180,12 +199,10 @@ Model rollout success is **not measured by expert trajectory success flags**. A 
 
 Planned figures: unified modality-to-LLM architecture; examples from all eight manipulation tasks; EE prediction errors by task/model/split; QA accuracy by question type; joint-vs-single-task performance; modality-ablation impact; and representative qualitative failure cases.
 
-## 8. Repository artifacts and references
+## 8. Repository artifacts
 
-- `OneData_Omni_MOViC_10_Colab (1).ipynb`: earlier MOVi-C-derived multisensory generation reference; not a robot-action dataset by itself.
-- `OneData_Omni_EE_OneEpisode_Colab_T4.ipynb`: tested single-episode Panda/EE generator reference.
-- `OneData_OmniBench_Lee_400_GDrive.ipynb`: planned Lee shard generator (T1/T3/T5/T8).
-- `OneData_OmniBench_Lazizbek_400_GDrive.ipynb`: planned Lazizbek shard generator (T2/T4/T6/T7).
-- `docs/PROGRESS.md`: earlier project progress and original encoder experiments.
-
-**Implementation note:** the benchmark-generator notebooks must be present in the repository before these two links can be used as repository links. The detailed training/evaluation code and results are future deliverables.
+- `OneData_OmniBench_Lee_400_GDrive.ipynb`: Lee shard generator (T1/T3/T5/T8), used for the dataset.
+- `OneData_OmniBench_Lazizbek_400_GDrive.ipynb`: Lazizbek shard generator (T2/T4/T6/T7), used for the dataset.
+- `drive_to_tar.ipynb`: packs a shard on Google Drive into one tar.
+- Earlier prototypes (single-episode Panda generator, MOVi-C multisensory reference, the first encoder experiments) are
+  kept on the `archive` branch.
