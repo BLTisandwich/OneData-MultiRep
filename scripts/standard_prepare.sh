@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Standard Track data: config -> base model + frozen encoders -> align (also used by the Limited Track) -> caches -> QA.
+# Standard Track data: config -> base model + frozen encoders -> caches -> episode QA (after scripts/align.sh).
 #   bash scripts/standard_prepare.sh                                   # 0.5B, micro batches for a 40 GB GPU
 #   MODEL=llama32_1b MICRO_QA=8 MICRO_EE=16 bash scripts/standard_prepare.sh   # another backbone / a 24 GB GPU
-# Mostly CPU (alignment replays all 800 episodes in the simulator); scales with WORKERS (default 8).
+# Needs $DATA_ROOT/aligned (scripts/align.sh); the align stage below only skips the episodes that are done.
 source "$(dirname "$0")/env.sh"
 cd "$REPO/standard_track"
 smoke=(); [ -n "${SMOKE:-}" ] && smoke=(--smoke)
