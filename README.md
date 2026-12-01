@@ -49,6 +49,13 @@ Four steps, in this order: (1) dataset, (2) Limited Track, (3) Standard Track, (
 trains for a few updates on a subset and writes to separate `*_smoke` folders, so code-path problems show up in minutes.
 Data steps have no smoke mode.
 
+**What has been verified:**
+- **Reported results:** the training and evaluation code (`standard_track/`, the two notebooks, `limited_track/scripts/`)
+  is the version that produced them; it was only moved into this layout.
+- **Shell scripts:** checked with a dry run in which a stub stands in for Python. The run confirmed that every step
+  receives the right config, arguments and repository paths.
+- **Figures:** `visualization/` was run and compared with the slides.
+
 ### Step 1 — Dataset (generation is optional)
 
 **1a. Get the 800 raw episodes.** Download the two shards from Google Drive (about 6 GB in total):
@@ -238,3 +245,38 @@ We used no paid APIs and no experiment-tracking service.
 - **A Llama model fails to download:** your Hugging Face account has not accepted the Llama 3.2 license, or you are not
   logged in.
 - **`limited_cache.sh` cannot find episodes:** it reads `$DATA_ROOT/aligned`, which `align.sh` writes (Step 1b).
+
+## 7. References
+
+**Language models**
+
+1. Qwen Team. Qwen2.5-0.5B-Instruct. Hugging Face model card, 2024.
+2. Qwen Team. Qwen3.5-2B and Qwen3.5-4B. Hugging Face model cards, 2026.
+3. Meta. Llama 3.2 1B and 3B Instruct. Model card, 2024.
+4. E. J. Hu et al. LoRA: Low-Rank Adaptation of Large Language Models. ICLR, 2022.
+
+**Encoders and fusion**
+
+5. K. He, X. Zhang, S. Ren, J. Sun. Deep Residual Learning for Image Recognition. CVPR, 2016.
+6. A. Radford et al. Robust Speech Recognition via Large-Scale Weak Supervision. ICML, 2023.
+7. C. R. Qi, H. Su, K. Mo, L. J. Guibas. PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation. CVPR, 2017.
+8. K. Xu, W. Hu, J. Leskovec, S. Jegelka. How Powerful are Graph Neural Networks? ICLR, 2019.
+9. J. Li, D. Li, S. Savarese, S. Hoi. BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models. ICML, 2023.
+10. W. Dai et al. InstructBLIP: Towards General-purpose Vision-Language Models with Instruction Tuning. NeurIPS, 2023.
+11. R. Liu et al. An Intriguing Failing of Convolutional Neural Networks and the CoordConv Solution. NeurIPS, 2018.
+12. Z. Liu et al. A ConvNet for the 2020s. CVPR, 2022.
+13. H. Zhao, L. Jiang, J. Jia, P. Torr, V. Koltun. Point Transformer. ICCV, 2021.
+
+**Training multiple representations**
+
+14. N. Neverova, C. Wolf, G. Taylor, F. Nebout. ModDrop: Adaptive Multi-modal Gesture Recognition. IEEE TPAMI, 2016.
+15. W. Wang, D. Tran, M. Feiszli. What Makes Training Multi-Modal Classification Networks Hard? CVPR, 2020.
+16. X. Peng, Y. Wei, A. Deng, D. Wang, D. Hu. Balanced Multimodal Learning via On-the-fly Gradient Modulation. CVPR, 2022.
+17. I. Loshchilov, F. Hutter. Decoupled Weight Decay Regularization. ICLR, 2019.
+18. L. N. Smith, N. Topin. Super-Convergence: Very Fast Training of Neural Networks Using Large Learning Rates. Proc. SPIE 11006, 2019.
+
+**Simulation and tools**
+
+19. E. Coumans, Y. Bai. PyBullet, a Python Module for Physics Simulation for Games, Robotics and Machine Learning. Software, 2016–2021.
+20. eSpeak NG Text-to-Speech. Software.
+21. Inter typeface, The Inter Project Authors (SIL Open Font License 1.1), used for the figures.
