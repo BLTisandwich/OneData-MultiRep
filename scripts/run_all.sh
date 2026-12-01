@@ -10,3 +10,4 @@ bash "$D/limited_sweep.sh"
 bash "$D/standard_prepare.sh"    # 3. Standard Track
 bash "$D/standard_run.sh"
 bash "$D/limited_demo.sh"        # 4. visualization and demos
+bash "$D/figures.sh"

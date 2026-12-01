@@ -17,6 +17,7 @@ commands to run it. It covers:
 | `data_generation/` | Colab notebooks that generate the raw episodes (two shards of 400), dataset design document |
 | `standard_track/` | `omnibench` Python package: alignment, caches, QA generation, training, evaluation, execution; `configs/`, `docs/`, measured `results/` |
 | `limited_track/` | `omnibench_cache.ipynb` (frame cache), `multirep_robot.ipynb` (adaptors, router), `scripts/` (headless runners, demo), measured `results/`, `videos/` |
+| `visualization/` | scripts for every figure and demo clip of the presentation, the Inter font (SIL OFL), and the generated `figures/` |
 | `scripts/` | one shell script per reproduction step; `env.sh` holds the shared settings; `slurm/run.sbatch` is an optional cluster wrapper |
 
 The `archive` branch keeps earlier prototypes that are not needed for reproduction.
@@ -50,11 +51,19 @@ Data steps have no smoke mode.
 
 ### Step 1 — Dataset (generation is optional)
 
-**1a. Get the 800 raw episodes.** Download the two shards (about 6 GB in total):
+**1a. Get the 800 raw episodes.** Download the two shards from Google Drive (about 6 GB in total):
 
 ```bash
-LEE_TAR="<Google Drive link: Lee.tar>" LAZIZBEK_TAR="<Google Drive link: Lazizbek.tar>" bash scripts/get_data.sh
+bash scripts/get_data.sh
 ```
+
+| shard | tasks | link |
+|---|---|---|
+| `Lee.tar` | T1, T3, T5, T8 | https://drive.google.com/file/d/1zsm-UuLovJfIR4_LxqJ7f0Q9VcLFNZZX/view?usp=sharing |
+| `Lazizbek.tar` | T2, T4, T6, T7 | https://drive.google.com/file/d/1DJtEeGLXfFq6eiiNVe_dj_ji4b207h1c/view?usp=sharing |
+
+The script uses these links by default. `LEE_TAR` / `LAZIZBEK_TAR` replace them with another link, a Drive file id or a
+local `.tar`.
 
 - **Output:** `$DATA_ROOT/raw/{Lee,Lazizbek}/episodes/T?_00??/`, 400 + 400 episode folders.
 - **Optional, instead of downloading:** regenerate the episodes. Run the two notebooks in
@@ -147,7 +156,33 @@ How each metric is computed: [`standard_track/docs/EVALUATION.md`](standard_trac
 ```bash
 bash scripts/limited_demo.sh                # Limited Track real-time QA demo videos (GPU, about 4 min per test split)
 python limited_track/make_tables.py         # Limited Track result tables -> limited_track/results/tables.md
+bash scripts/figures.sh                     # every figure and demo clip of the presentation (CPU, a few minutes)
 ```
+
+**Presentation figures** (`visualization/`, output in `visualization/figures/<section>/`). Most figures read only
+the result files committed in this repository. Three of them also need `DATA_ROOT`:
+
+- slides 7–8 read the raw episodes `T1_0000` and `T7_0001` (Step 1);
+- slide 23 reads the Standard Track rollouts of `T8_0070` and `T8_0090` (Step 3, Joint-to-Action). Set `ROLLOUTS` to
+  that run's folder if it is not under `$DATA_ROOT/results/standard_track`.
+
+Without these inputs, the script skips those figures and says so.
+
+| slide | script | output | reads |
+|---|---|---|---|
+| 4–5 motivation | `fig_motivation.py` | `1_motivation/*.png` | nothing (procedural mug) |
+| 7 tasks, 8 representations, 9 test splits | `fig_benchmark.py` | `2_benchmark/tasks_front_camera.png`, `available_representations.png`, `test_splits_T1.png` | `limited_track/videos/`, raw `T1_0000`, `T7_0001` |
+| 10 evaluation protocols | `fig_protocols.py` | `2_benchmark/protocols_overview.png`, `protocols/*.png` | nothing |
+| 11 tracks | `fig_tracks.py` | `2_benchmark/tracks_overview.png` | nothing |
+| 15 Limited Track architecture | `fig_limited_arch.py` | `3_limited_track/architecture_limited.png` | nothing (numbers from `limited_track/results/runs/`) |
+| 16 real-time QA demo | `demo_videos.py` | `3_limited_track/demo_T6_0080_compositional_half_speed.mp4`, `_last_frame.png` | `limited_track/videos/` |
+| 17 Limited Track results | `fig_limited_results.py` | `3_limited_track/single_rep_per_question.png`, `results_fusion_vs_single.png` | `limited_track/results/runs/` |
+| 18 router | `fig_router.py` | `3_limited_track/router_savings.png` | `limited_track/results/router_stages.json` |
+| 22 Standard Track architecture | `fig_standard_arch.py` | `4_standard_track/architecture_standard.png` | nothing |
+| 23 execution demo | `demo_videos.py` | `4_standard_track/demo_T8_iid_vs_visual_ood.mp4`, `_still.png` | Standard Track rollouts |
+| 24–25 Standard Track results | `fig_standard_results.py` | `4_standard_track/qa_by_split.png`, `ee_by_split.png`, `execution_by_split.png`, `qa_by_branch.png` | `standard_track/results/` |
+
+**Other outputs of the earlier steps:**
 
 | output | how it is made | reference in this repository |
 |---|---|---|
@@ -172,7 +207,7 @@ python limited_track/make_tables.py         # Limited Track result tables -> lim
 | `DEVICES` | 1 | `standard_run.sh` |
 | `WORKERS` | 8 | `align.sh`, `standard_prepare.sh` |
 | `SPLITS` | the three test splits | `limited_demo.sh` |
-| `LEE_TAR`, `LAZIZBEK_TAR` | required by `get_data.sh` | `get_data.sh` |
+| `LEE_TAR`, `LAZIZBEK_TAR` | the two Google Drive links | `get_data.sh` |
 | `PY_STANDARD`, `PY_LIMITED` | the two venvs | all steps |
 
 Training hyperparameters live in the configs: `standard_track/configs/teammate_qwen25_05b.yaml` (the source of
@@ -189,7 +224,7 @@ environment variables.
 | Google Colab (CPU runtime), Google Drive | episode generation and transfer |
 | GIST GPU cluster: 1 × NVIDIA A100-SXM4-40GB per job, Slurm + Singularity; Python 3.11.13, PyTorch 2.8.0+cu128, Transformers 4.57.3 (Limited) / 5.3.0 (Standard), PEFT 0.18.1 | Limited Track (all steps); Standard Track Qwen2.5-0.5B (alignment, all three tracks); about 13 GPU-hours |
 | Ascend NPU cluster (16 devices for the Llama-3.2-1B and Qwen3.5-4B recipes); PyTorch 2.7.1, Transformers 5.3.0, PEFT 0.18.1 | Standard Track Llama-3.2-1B, Qwen3.5-2B, Llama-3.2-3B, Qwen3.5-4B |
-| Hugging Face Hub | **base models:** Qwen/Qwen2.5-0.5B-Instruct, meta-llama/Llama-3.2-1B-Instruct, Qwen/Qwen3.5-2B, meta-llama/Llama-3.2-3B-Instruct, Qwen/Qwen3.5-4B. **Frozen encoders:** ResNet18 (torchvision, ImageNet), openai/whisper-tiny. **Our trained weights:** `lhs0520/onedata-omnibench-qwen05b` (21 Limited Track adaptors, Standard Track Qwen2.5-0.5B checkpoints) |
+| Hugging Face Hub | **base models:** Qwen/Qwen2.5-0.5B-Instruct, meta-llama/Llama-3.2-1B-Instruct, Qwen/Qwen3.5-2B, meta-llama/Llama-3.2-3B-Instruct, Qwen/Qwen3.5-4B. **Frozen encoders:** ResNet18 (torchvision, ImageNet), openai/whisper-tiny. Our trained weights are not distributed; Steps 2–3 retrain them. |
 | Offline software | PyBullet 3.2.7 (simulation), eSpeak NG (spoken instructions), ffmpeg via imageio-ffmpeg (videos) |
 
 We used no paid APIs and no experiment-tracking service.

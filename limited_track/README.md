@@ -70,8 +70,7 @@ held-out episode per task for each test split (`test_iid`, `test_compositional`,
 the routed fusion model's answer to the six questions and, below it, the answers of the blind and single-representation
 models of the same sweep.
 
-**Weights**: the 21 adaptors (and the Standard Track Qwen2.5-0.5B weights) are on the Hugging Face Hub, repository
-`lhs0520/onedata-omnibench-qwen05b`.
+**Weights** are not distributed; `scripts/limited_sweep.sh` retrains all 21 adaptors (1 h 46 min on one A100).
 
 ## Compute and reproducibility
 
@@ -117,6 +116,6 @@ The sweep writes one JSON per setting to `$DATA_ROOT/results/limited_track/resul
 - `videos/<split>/`: real-time QA demo videos, one held-out episode per task.
 - `results/cache_summary.json`: cache statistics and shortcut baselines of the frame questions.
 - `scripts/`: headless runners (`run_notebook.py`: the cache notebook; `run_multirep.py`: the sweep notebook with CFG
-  overrides; `omni_demo.py`: demo videos; `hf_upload.py` + `hf_model_card.md`: weights upload).
+  overrides; `omni_demo.py`: demo videos).
 - `requirements.txt`: Python packages of this track (`bash scripts/setup_envs.sh limited` from the repository root).
 - `make_tables.py`: builds `results/tables.md`.
