@@ -230,7 +230,7 @@ environment variables.
 |---|---|
 | Google Colab (CPU runtime), Google Drive | episode generation and transfer |
 | GPU cluster: 1 × NVIDIA A100-SXM4-40GB per job, Slurm + Singularity; Python 3.11.13, PyTorch 2.8.0+cu128, Transformers 4.57.3 (Limited) / 5.3.0 (Standard), PEFT 0.18.1 | Limited Track (all steps); Standard Track Qwen2.5-0.5B (alignment, all three tracks); about 13 GPU-hours |
-| Ascend NPU cluster (16 devices for the Llama-3.2-1B and Qwen3.5-4B recipes); PyTorch 2.7.1, Transformers 5.3.0, PEFT 0.18.1 | Standard Track Llama-3.2-1B, Qwen3.5-2B, Llama-3.2-3B, Qwen3.5-4B |
+| NPU cluster: 16 × Huawei Ascend 910B (64 GB HBM2e each); PyTorch 2.7.1 + torch-npu, Transformers 5.3.0, PEFT 0.18.1 | Standard Track Llama-3.2-1B, Qwen3.5-2B, Llama-3.2-3B, Qwen3.5-4B |
 | Hugging Face Hub | **base models:** Qwen/Qwen2.5-0.5B-Instruct, meta-llama/Llama-3.2-1B-Instruct, Qwen/Qwen3.5-2B, meta-llama/Llama-3.2-3B-Instruct, Qwen/Qwen3.5-4B. **Frozen encoders:** ResNet18 (torchvision, ImageNet), openai/whisper-tiny. Our trained weights are not distributed; Steps 2–3 retrain them. |
 | Offline software | PyBullet 3.2.7 (simulation), eSpeak NG (spoken instructions), ffmpeg via imageio-ffmpeg (videos) |
 
